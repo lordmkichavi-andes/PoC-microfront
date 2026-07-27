@@ -285,6 +285,59 @@ Las URLs que el shell usa en producción están fijas en `apps/shell/webpack.pro
 
 Para desplegar en certificación/producción hay que apuntar esas entradas al dominio real de cada remoto (ej. `https://mf-cuentas.<dominio>`) y reconstruir el shell. Los remotos no necesitan reconstruirse cuando solo cambia su URL de publicación.
 
+### Inspección y rastreo de los contenedores
+
+Guía rápida para verificar que cada contenedor Podman sirve su microfrontend y rastrear qué microfrontend atiende cada petición. El paso a paso completo, con las salidas reales de cada comando, está en [`docs/inspeccion-podman.md`](docs/inspeccion-podman.md).
+
+**1. Listar contenedores y puertos**
+
+```bash
+podman ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+```
+
+Deben aparecer los 3 en estado `Up`: `soluciones-oficina-shell-1` (4200), `soluciones-oficina-mf-cuentas-1` (4201) y `soluciones-oficina-mf-gestion-1` (4202).
+
+**2. Verificar que cada uno responde su microfrontend**
+
+```bash
+curl -I http://localhost:4200                    # shell → 200 OK
+curl -I http://localhost:4201/remoteEntry.mjs    # mf-cuentas → 200 + application/javascript
+curl -I http://localhost:4202/remoteEntry.mjs    # mf-gestion → 200 + application/javascript
+```
+
+Los `remoteEntry.mjs` son la prueba clave: es el archivo que el shell descarga de cada remoto, y debe llegar con `Content-Type: application/javascript`.
+
+**3. Ver los archivos que sirve cada contenedor**
+
+```bash
+podman exec soluciones-oficina-mf-cuentas-1 ls /usr/share/nginx/html
+# sesión interactiva: podman exec -it <contenedor> sh
+```
+
+Cada contenedor debe tener su propio build (los hashes de los bundles son distintos entre contenedores).
+
+**4. Rastrear en vivo qué microfrontend atiende cada petición**
+
+```bash
+# Todos a la vez, cada línea prefijada con el servicio que la atendió
+podman compose logs -f
+
+# Un microfrontend específico
+podman logs -f soluciones-oficina-mf-cuentas-1
+```
+
+Cada línea es formato de acceso Nginx: `"GET /remoteEntry.mjs" 200 201832` = método, ruta, código HTTP y bytes. Un `404`/`403` identifica de inmediato el remoto que falla.
+
+También se puede rastrear desde el navegador: F12 → pestaña **Network** en http://localhost:4200; la columna **Domain** muestra qué origen sirvió cada archivo (`:4200` shell, `:4201` mf-cuentas, `:4202` mf-gestion). Al entrar a un módulo se ve el lazy loading real: primero los chunks del shell y luego el `remoteEntry.mjs` y chunks del remoto correspondiente.
+
+**5. Recursos y red**
+
+```bash
+podman stats --no-stream    # CPU/memoria (~5-10 MB por Nginx)
+podman port soluciones-oficina-shell-1
+podman network inspect soluciones-oficina_soluciones-oficina
+```
+
 ### Checklist de despliegue
 
 - [ ] `npx nx affected -t lint test build` en verde.
