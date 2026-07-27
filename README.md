@@ -1,96 +1,337 @@
-# SolucionesOficina
+# Soluciones Oficina — PoC Microfrontends
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+PoC de una arquitectura de **microfrontends con Angular 18 y Module Federation**, orquestada en un monorepo **Nx**. Un shell (host) carga dinámicamente dos microfrontends remotos (`mf-cuentas` y `mf-gestion`), controla el acceso por grupos LDAP/AD y comparte librerías de dominio, datos y UI.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+---
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+## Tabla de contenido
 
-## Run tasks
+1. [Stack tecnológico](#stack-tecnológico)
+2. [Arquitectura](#arquitectura)
+3. [Estructura del repositorio](#estructura-del-repositorio)
+4. [Librerías compartidas](#librerías-compartidas)
+5. [Control de acceso por grupos](#control-de-acceso-por-grupos)
+6. [Comunicación entre microfrontends](#comunicación-entre-microfrontends)
+7. [Requisitos previos](#requisitos-previos)
+8. [Instalación y desarrollo local](#instalación-y-desarrollo-local)
+9. [Comandos útiles](#comandos-útiles)
+10. [Guía de despliegue](#guía-de-despliegue)
+11. [Cómo agregar un nuevo microfrontend](#cómo-agregar-un-nuevo-microfrontend)
+12. [Convenciones del equipo](#convenciones-del-equipo)
+13. [Troubleshooting](#troubleshooting)
 
-To run tasks with Nx use:
+---
 
-```sh
-npx nx <target> <project-name>
+## Stack tecnológico
+
+| Herramienta | Versión | Rol |
+|---|---|---|
+| Angular | ~18.2 | Framework de UI (standalone components + signals) |
+| Nx | 19.8 | Monorepo, orquestación de builds y caché |
+| Module Federation | `@angular-architects/module-federation` 18 / `@module-federation/enhanced` 0.6 | Carga dinámica de microfrontends en runtime |
+| Webpack | vía `@nx/angular:webpack-browser` | Bundler con configuración custom por app |
+| Jest | 29 | Pruebas unitarias |
+| ESLint 9 + Prettier | — | Linting y formato |
+| Node.js | 20 (imagen de build) | Runtime de tooling |
+| Nginx | 1.27-alpine | Servidor estático en contenedores |
+| Podman / Docker Compose | — | Contenerización y orquestación local |
+
+## Arquitectura
+
+```mermaid
+graph TB
+    subgraph Shell["shell (host) — :4200"]
+        Router["Router + guards por grupo"]
+        Home["HomeComponent (menú de módulos)"]
+    end
+
+    subgraph Remotes["Microfrontends remotos"]
+        Cuentas["mf-cuentas — :4201<br/>expone ./Routes"]
+        Gestion["mf-gestion — :4202<br/>expone ./Routes"]
+    end
+
+    subgraph Libs["Librerías compartidas (libs/)"]
+        Core["@soluciones-oficina/core<br/>ChannelBus · SessionStore · SessionTimer · ErrorModalStore"]
+        Data["@soluciones-oficina/data-access<br/>ApiService · interceptores · environments · mocks"]
+        UI["@soluciones-oficina/ui<br/>so-button · so-modal-error · so-stepper · estilos"]
+    end
+
+    Router -- "loadChildren → remoteEntry.mjs" --> Cuentas
+    Router -- "loadChildren → remoteEntry.mjs" --> Gestion
+    Shell --> Libs
+    Cuentas --> Libs
+    Gestion --> Libs
 ```
 
-For example:
+### Cómo funciona
 
-```sh
-npx nx build myproject
+- **`shell`** es la aplicación host. Renderiza el layout, el menú de módulos habilitados según los grupos del usuario, y define las rutas top-level. Cuando el usuario navega a `/cuentas` o `/gestion`, el shell descarga en runtime el `remoteEntry.mjs` del microfrontend correspondiente y monta sus rutas con `loadChildren`.
+- **`mf-cuentas`** y **`mf-gestion`** son remotos independientes: cada uno expone sus rutas vía Module Federation (`exposes: { './Routes': ... }`) y puede desarrollarse, construirse y desplegarse por separado.
+- Las rutas remotas están tipadas en `tsconfig.base.json` (`mf-cuentas/Routes`, `mf-gestion/Routes`), por lo que el shell tiene autocompletado y type-checking sin acoplarse al build de los remotos.
+- En **desarrollo**, Nx resuelve los remotos automáticamente con el dev-server de Module Federation. En **producción**, `apps/shell/webpack.prod.config.ts` fija las URLs de los remotos (hoy: `http://localhost:4201` y `http://localhost:4202`, los puertos publicados por `compose.yaml`).
+
+## Estructura del repositorio
+
+```
+soluciones-oficina/
+├── apps/
+│   ├── shell/                      # Host: layout, menú, rutas top-level, guards
+│   │   ├── module-federation.config.ts   # Declara los remotos: mf-cuentas, mf-gestion
+│   │   ├── webpack.config.ts             # Config MF para desarrollo
+│   │   ├── webpack.prod.config.ts        # URLs de remotos en producción
+│   │   └── src/app/
+│   │       ├── app.routes.ts             # Rutas + grupoGuard + SO_APP_ID por módulo
+│   │       ├── guards/grupo.guard.ts     # Guard de acceso por grupo LDAP/AD
+│   │       └── home/                     # Página de inicio (menú de módulos)
+│   ├── mf-cuentas/                 # Remoto: Productos de Ahorro
+│   │   ├── module-federation.config.ts   # exposes: './Routes'
+│   │   └── src/app/remote-entry/         # Componente y rutas expuestas
+│   └── mf-gestion/                 # Remoto: Gestión de Oficinas (misma estructura)
+├── libs/
+│   ├── core/                       # Lógica transversal (bus, sesión, errores)
+│   ├── data-access/                # Acceso a datos (API, interceptores, mocks)
+│   └── ui/                         # Design system (componentes so-*, estilos, imágenes)
+├── podman/nginx.conf               # Config Nginx para los contenedores
+├── Dockerfile                      # Build multi-stage parametrizado por APP
+├── compose.yaml                    # Orquestación: shell + 2 remotos
+├── nx.json                         # Configuración de Nx (caché, targets)
+└── tsconfig.base.json              # Paths de las libs y de las rutas remotas
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+## Librerías compartidas
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### `@soluciones-oficina/core` (`libs/core`)
 
-## Add new projects
+| Módulo | Descripción |
+|---|---|
+| `ChannelBus` | Bus de eventos shell ↔ microfrontends basado en `CustomEvent` sobre `window`. Es la **única** vía de comunicación cruzada permitida (prohibido `window.parent` o globales). Valida que todo canal siga el patrón `so.<mf>.<evento>` y soporta suscripción con comodines (`so.cuentas.*`, `so.*.error`). |
+| `SessionStore` | Estado de sesión con signals: usuario, grupos y módulos habilitados (`modulosHabilitados`). Hoy usa un usuario mock; en producción se alimentará de LDAP/servicio del banco. |
+| `SessionTimer` | Cuenta regresiva de sesión (duración real del banco: 1h17m, configurable para demo). Expone signals `remainingMs`, `expiringSoon` (≤5 min) y `expired`. |
+| `ErrorModalStore` | Estado compartido para el modal de error global. |
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+### `@soluciones-oficina/data-access` (`libs/data-access`)
 
-To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
-```sh
-npx nx add @nx/react
+| Módulo | Descripción |
+|---|---|
+| `ApiService` | Cliente HTTP tipado con el contrato estándar `SoApiResponse<T>` (`{ codigo, mensaje, data }`). La URL base se inyecta con el token `SO_API_BASE_URL`. |
+| `SO_APP_ID` | Token que identifica al microfrontend actual (`cuentas`, `gestion`, `shell`); el shell lo provee por ruta. |
+| `codigo-response.interceptor` | Interceptor que evalúa el campo `codigo` de las respuestas (`0` = OK, `99` = error). |
+| `environments/` | `environment.ts` (local, `apiBaseUrl: http://localhost:3000/api`) y `environment.cert.ts` (certificación). |
+| `mocks/` | Servicios mock de cuentas y gestión para trabajar sin backend. |
+
+### `@soluciones-oficina/ui` (`libs/ui`)
+
+Design system compartido: componentes `so-button`, `so-modal-error`, `so-stepper`, hojas de estilo (`_tokens.css`, `estilosV2.css`) e imágenes. El shell incluye los estilos globalmente y publica las imágenes en `assets/imgs`.
+
+## Control de acceso por grupos
+
+El acceso a cada módulo se controla con grupos LDAP/AD:
+
+- `MODULOS_DISPONIBLES` (en `SessionStore`) mapea módulo → grupo requerido: `cuentas` requiere `ASESOR_CUENTAS` y `gestion` requiere `GESTION`.
+- El menú del shell solo muestra los módulos cuyos grupos posee el usuario (`modulosHabilitados`).
+- Las rutas están protegidas con `grupoGuard('<GRUPO>')`: si el usuario no tiene el grupo, se le redirige a `/`.
+- Para simular perfiles en la demo existe `SessionStore.loginMock(grupos)`.
+
+## Comunicación entre microfrontends
+
+Toda la comunicación cruzada pasa por el `ChannelBus`:
+
+```typescript
+import { ChannelBus } from '@soluciones-oficina/core';
+
+// Publicar (el canal DEBE seguir el patrón so.<mf>.<evento>)
+ChannelBus.publish('so.cuentas.solicitudCreada', { id: 123 });
+
+// Suscribirse (canal exacto o con comodín). Devuelve función de desuscripción.
+const unsubscribe = ChannelBus.subscribe('so.cuentas.*', (msg) => {
+  console.log(msg.channel, msg.payload, msg.timestamp);
+});
 ```
 
-Use the plugin's generator to create new projects. For example, to create a new React app or library:
+Reglas:
 
-```sh
-# Genenerate an app
-npx nx g @nx/react:app demo
+- Nombres de canal: `so.<mf>.<evento>` (ej. `so.gestion.error`). El bus lanza error si no cumple el patrón.
+- Prohibido comunicarse vía `window.parent`, variables globales o `localStorage` compartido.
 
-# Generate a library
-npx nx g @nx/react:lib some-lib
+## Requisitos previos
+
+| Herramienta | Versión mínima | Notas |
+|---|---|---|
+| Node.js | 20.x | Igual a la imagen de build de los contenedores |
+| npm | 10.x | El lockfile es `package-lock.json` (usar `npm ci`) |
+| Podman + podman-compose (o Docker + Docker Compose) | — | Solo para despliegue en contenedores |
+
+> **Podman en macOS:** la máquina virtual por defecto tiene 2 GiB de RAM. Los builds de producción funcionan con esa memoria porque el Dockerfile usa `--parallel=1`, pero si se quita esa bandera pueden fallar por OOM (ver [Troubleshooting](#troubleshooting)).
+
+## Instalación y desarrollo local
+
+```bash
+# 1. Clonar e instalar dependencias
+git clone https://github.com/lordmkichavi-andes/PoC-microfront.git
+cd PoC-microfront
+npm ci
+
+# 2. Levantar el shell (arranca también los dev-servers de los remotos)
+npx nx serve shell
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+| App | URL local | Rol |
+|---|---|---|
+| shell | http://localhost:4200 | Host |
+| mf-cuentas | http://localhost:4201 | Remoto — Productos de Ahorro |
+| mf-gestion | http://localhost:4202 | Remoto — Gestión de Oficinas |
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+También se puede servir un remoto de forma aislada para desarrollarlo sin el shell:
 
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
+```bash
+npx nx serve mf-cuentas   # http://localhost:4201
 ```
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+Para recompilar en caliente solo algunos remotos mientras el resto se sirve estático, Nx usa la variable `NX_MF_DEV_REMOTES`:
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
+```bash
+NX_MF_DEV_REMOTES=mf-cuentas npx nx serve shell
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Comandos útiles
 
-## Install Nx Console
+```bash
+# Pruebas unitarias
+npx nx test shell                 # una app/lib
+npx nx run-many -t test           # todo el workspace
+npx nx run-many -t test -c ci     # modo CI con cobertura
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+# Lint
+npx nx run-many -t lint
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+# Build de producción
+npx nx build shell --configuration=production
+npx nx run-many -t build -c production
 
-## Useful links
+# Visualizar el grafo de dependencias del monorepo
+npx nx graph
 
-Learn more:
+# Ejecutar solo lo afectado por los cambios (ideal para CI)
+npx nx affected -t lint test build
+```
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Los artefactos de build quedan en `dist/apps/<app>/`. Nx cachea builds, tests y lint; para invalidar la caché: `npx nx reset`.
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Guía de despliegue
+
+### Opción A — Contenedores con Compose (recomendada)
+
+Cada app se construye y despliega como un contenedor Nginx independiente. El `Dockerfile` es multi-stage y se parametriza con el build-arg `APP`:
+
+1. **Stage `builder`** (node:20-alpine): `npm ci` + `npx nx build ${APP} --configuration=production --parallel=1`.
+2. **Stage `runtime`** (nginx:1.27-alpine): copia `dist/apps/${APP}` y la config de `podman/nginx.conf`.
+
+```bash
+# Construir y levantar los 3 servicios
+podman compose up --build -d      # o: docker compose up --build -d
+
+# Ver estado y logs
+podman compose ps
+podman compose logs -f shell
+
+# Detener
+podman compose down
+```
+
+| Servicio | Puerto host | Depende de |
+|---|---|---|
+| shell | 4200 → 80 | mf-cuentas, mf-gestion |
+| mf-cuentas | 4201 → 80 | — |
+| mf-gestion | 4202 → 80 | — |
+
+Verificación post-despliegue:
+
+```bash
+curl -I http://localhost:4200                     # shell responde 200
+curl -I http://localhost:4201/remoteEntry.mjs     # remoto expone su entry
+curl -I http://localhost:4202/remoteEntry.mjs
+```
+
+Luego abrir http://localhost:4200 y navegar a los módulos "Productos de Ahorro" y "Gestión de Oficinas".
+
+Detalles importantes de la configuración de Nginx (`podman/nginx.conf`):
+
+- Sirve los `*.mjs` con `Content-Type: application/javascript` (los `remoteEntry.mjs` de Module Federation son módulos ES y fallan si el MIME type es incorrecto).
+- Envía `Access-Control-Allow-Origin: *` porque el shell (puerto 4200) descarga los `remoteEntry.mjs` de orígenes distintos (4201/4202).
+- `try_files ... /index.html` habilita el enrutamiento SPA con deep-links.
+
+### Opción B — Build manual + servidor estático propio
+
+Si el despliegue se hace sobre infraestructura existente (S3/CDN, Nginx corporativo, etc.):
+
+```bash
+npm ci
+npx nx run-many -t build -c production
+```
+
+Publicar cada carpeta `dist/apps/<app>/` como sitio estático independiente y garantizar en el servidor las tres mismas condiciones de la Opción A: MIME type correcto para `.mjs`, CORS desde el origen del shell hacia los remotos, y fallback SPA a `index.html`.
+
+### Cambiar las URLs de los remotos por ambiente
+
+Las URLs que el shell usa en producción están fijas en `apps/shell/webpack.prod.config.ts`:
+
+```12:17:apps/shell/webpack.prod.config.ts
+    // Ports published by compose.yaml for each remote's Podman container.
+    remotes: [
+      ['mf-cuentas', 'http://localhost:4201'],
+      ['mf-gestion', 'http://localhost:4202'],
+    ],
+```
+
+Para desplegar en certificación/producción hay que apuntar esas entradas al dominio real de cada remoto (ej. `https://mf-cuentas.<dominio>`) y reconstruir el shell. Los remotos no necesitan reconstruirse cuando solo cambia su URL de publicación.
+
+### Checklist de despliegue
+
+- [ ] `npx nx affected -t lint test build` en verde.
+- [ ] URLs de remotos en `webpack.prod.config.ts` apuntando al ambiente correcto.
+- [ ] `apiBaseUrl` del environment correcto en `libs/data-access/src/lib/environments/`.
+- [ ] Los tres `remoteEntry.mjs` accesibles desde el origen del shell (CORS + MIME type).
+- [ ] Navegación verificada: home, `/cuentas`, `/gestion` y deep-links con recarga.
+
+## Cómo agregar un nuevo microfrontend
+
+1. Generar el remoto conectado al shell:
+
+```bash
+npx nx g @nx/angular:remote apps/mf-nuevo --host=shell --standalone
+```
+
+2. Registrar la ruta en `apps/shell/src/app/app.routes.ts` con su guard y su `SO_APP_ID`:
+
+```typescript
+{
+  path: 'nuevo',
+  canActivate: [grupoGuard('GRUPO_NUEVO')],
+  providers: [{ provide: SO_APP_ID, useValue: 'nuevo' }],
+  loadChildren: () => import('mf-nuevo/Routes').then((m) => m.remoteRoutes),
+},
+```
+
+3. Agregar el módulo a `MODULOS_DISPONIBLES` en `libs/core/src/lib/session-store/session-store.ts` (id, label, ruta y grupo requerido) para que aparezca en el menú del shell.
+4. Agregar la URL del remoto en `apps/shell/webpack.prod.config.ts` y el servicio en `compose.yaml` (nuevo puerto host).
+5. Usar las libs compartidas (`core`, `data-access`, `ui`) en lugar de duplicar lógica, y comunicar eventos solo por `ChannelBus` con canales `so.nuevo.<evento>`.
+
+## Convenciones del equipo
+
+- **Prefijo de componentes:** `so` (definido en los `project.json`).
+- **Canales del bus:** siempre `so.<mf>.<evento>`; suscripciones con comodín permitidas (`so.*.error`).
+- **Imports entre proyectos:** solo vía los alias `@soluciones-oficina/*`; nunca rutas relativas entre apps/libs.
+- **Contrato de API:** toda respuesta sigue `SoApiResponse<T>` (`codigo` `'0'` = éxito, `'99'` = error), evaluada por el interceptor de `data-access`.
+- **Formato:** Prettier (config en `.prettierrc`) + ESLint 9 flat config. Ejecutar `npx nx run-many -t lint` antes de abrir PR.
+- **Tests:** Jest por proyecto (`npx nx test <proyecto>`); los targets tienen `passWithNoTests`, pero todo código nuevo de libs debería llevar spec.
+
+## Troubleshooting
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| El build del contenedor muere con OOM / exit 137 | El build del shell dispara en paralelo el de los remotos y la VM de Podman (2 GiB) se queda sin memoria | Mantener `--parallel=1` en el `RUN npx nx build` del Dockerfile, o subir la memoria: `podman machine set --memory 4096` |
+| El shell carga pero `/cuentas` o `/gestion` fallan con error de módulo | El `remoteEntry.mjs` no es alcanzable, o el MIME type / CORS es incorrecto | Verificar `curl -I http://localhost:4201/remoteEntry.mjs`; revisar `podman/nginx.conf` y las URLs de `webpack.prod.config.ts` |
+| 404 al recargar una ruta interna en el contenedor | Falta el fallback SPA | Confirmar `try_files $uri $uri/ /index.html` en la config de Nginx |
+| Un módulo no aparece en el menú | El usuario no tiene el grupo requerido | Revisar `MODULOS_DISPONIBLES` y los grupos del usuario en `SessionStore` (o usar `loginMock`) |
+| Cambios que no se reflejan en builds locales | Caché de Nx | `npx nx reset` y reconstruir |
+| Errores raros de dependencias | `node_modules` desincronizado con el lockfile | Borrar `node_modules` y ejecutar `npm ci` |
