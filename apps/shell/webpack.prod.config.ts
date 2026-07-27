@@ -1,4 +1,4 @@
-import { withModuleFederation } from '@nx/angular/module-federation';
+import { withModuleFederation } from '@nx/module-federation/angular';
 import config from './module-federation.config';
 
 /**
@@ -15,5 +15,5 @@ export default withModuleFederation(
       ['mf-gestion', 'http://localhost:4202'],
     ],
   },
-  { dts: false }
+  { dts: false },
 );

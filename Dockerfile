@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build any app in this Nx workspace by passing --build-arg APP=<shell|mf-cuentas|mf-gestion>
 
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /workspace
 
 COPY package.json package-lock.json ./

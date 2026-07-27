@@ -16,7 +16,8 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let fila of historial()">
+      @for (fila of historial(); track fila.documento) {
+      <tr>
         <td>{{ fila.oficina }}</td>
         <td>{{ fila.documento }}</td>
         <td>{{ fila.cliente }}</td>
@@ -28,6 +29,7 @@
         <td>{{ fila.fechaVencimiento }}</td>
         <td>{{ fila.estado }}</td>
       </tr>
+      }
     </tbody>
   </table>
 </div>

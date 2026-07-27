@@ -1,5 +1,4 @@
-import { Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SoButtonComponent, SoStepperComponent } from '@soluciones-oficina/ui';
 import { ChannelBus } from '@soluciones-oficina/core';
@@ -10,12 +9,16 @@ const PASOS = ['Datos cliente', 'Producto', 'Documentos', 'Confirmación'];
 /** Flujo demo de apertura de cuenta (Personas/Productos de Ahorro). */
 @Component({
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SoButtonComponent, SoStepperComponent],
+  imports: [ReactiveFormsModule, SoButtonComponent, SoStepperComponent],
   selector: 'so-mf-cuentas-entry',
   templateUrl: './entry.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './entry.component.css',
 })
 export class RemoteEntryComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly cuentasMock = inject(CuentasMockService);
+
   readonly pasos = PASOS;
   readonly activeStep = signal(0);
   readonly radicado = signal<string | null>(null);
@@ -26,8 +29,6 @@ export class RemoteEntryComponent {
     producto: ['Ahorros', Validators.required],
     monto: [0, [Validators.required, Validators.min(1)]],
   });
-
-  constructor(private readonly fb: FormBuilder, private readonly cuentasMock: CuentasMockService) {}
 
   siguiente(): void {
     if (this.activeStep() < this.pasos.length - 1) {

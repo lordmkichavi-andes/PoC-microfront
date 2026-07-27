@@ -13,16 +13,15 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "@soluciones-oficina/core": ["libs/core/src/index.ts"],
-      "@soluciones-oficina/data-access": ["libs/data-access/src/index.ts"],
-      "@soluciones-oficina/ui": ["libs/ui/src/index.ts"],
+      "@soluciones-oficina/core": ["./libs/core/src/index.ts"],
+      "@soluciones-oficina/data-access": ["./libs/data-access/src/index.ts"],
+      "@soluciones-oficina/ui": ["./libs/ui/src/index.ts"],
       "mf-cuentas/Routes": [
-        "apps/mf-cuentas/src/app/remote-entry/entry.routes.ts"
+        "./apps/mf-cuentas/src/app/remote-entry/entry.routes.ts"
       ],
       "mf-gestion/Routes": [
-        "apps/mf-gestion/src/app/remote-entry/entry.routes.ts"
+        "./apps/mf-gestion/src/app/remote-entry/entry.routes.ts"
       ]
     }
   },

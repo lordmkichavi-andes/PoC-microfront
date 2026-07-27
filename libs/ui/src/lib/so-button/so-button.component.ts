@@ -1,13 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 export type SoButtonVariant = 'primary' | 'secondary' | 'danger';
 
 @Component({
   selector: 'so-button',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './so-button.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './so-button.component.css',
 })
 export class SoButtonComponent {

@@ -15,7 +15,7 @@ export interface SolicitudCuenta {
  */
 @Injectable({ providedIn: 'root' })
 export class CuentasMockService {
-  crearSolicitud(payload: SolicitudCuenta): Observable<SoApiResponse<{ radicado: string }>> {
+  crearSolicitud(_payload: SolicitudCuenta): Observable<SoApiResponse<{ radicado: string }>> {
     return of({
       codigo: '0',
       mensaje: 'Solicitud creada correctamente',

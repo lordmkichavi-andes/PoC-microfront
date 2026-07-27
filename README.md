@@ -26,13 +26,14 @@ PoC de una arquitectura de **microfrontends con Angular 18 y Module Federation**
 
 | Herramienta | Versión | Rol |
 |---|---|---|
-| Angular | ~18.2 | Framework de UI (standalone components + signals) |
-| Nx | 19.8 | Monorepo, orquestación de builds y caché |
-| Module Federation | `@angular-architects/module-federation` 18 / `@module-federation/enhanced` 0.6 | Carga dinámica de microfrontends en runtime |
+| Angular | 22 | Framework de UI (standalone components + signals) |
+| Nx | 23.1 | Monorepo, orquestación de builds y caché |
+| Module Federation | `@nx/module-federation` 23.1 / `@module-federation/enhanced` 2.8 | Carga dinámica de microfrontends en runtime |
 | Webpack | vía `@nx/angular:webpack-browser` | Bundler con configuración custom por app |
-| Jest | 29 | Pruebas unitarias |
+| Jest | 30 | Pruebas unitarias |
 | ESLint 9 + Prettier | — | Linting y formato |
-| Node.js | 20 (imagen de build) | Runtime de tooling |
+| TypeScript | ~6.0 | Requisito de Angular 22 |
+| Node.js | 24 (imagen de build) | Runtime de tooling |
 | Nginx | 1.27-alpine | Servidor estático en contenedores |
 | Podman / Docker Compose | — | Contenerización y orquestación local |
 
@@ -157,7 +158,7 @@ Reglas:
 
 | Herramienta | Versión mínima | Notas |
 |---|---|---|
-| Node.js | 20.x | Igual a la imagen de build de los contenedores |
+| Node.js | 24.x | Igual a la imagen de build de los contenedores (Angular 22 exige Node ^22.22 o ^24.15) |
 | npm | 10.x | El lockfile es `package-lock.json` (usar `npm ci`) |
 | Podman + podman-compose (o Docker + Docker Compose) | — | Solo para despliegue en contenedores |
 
@@ -223,7 +224,7 @@ Los artefactos de build quedan en `dist/apps/<app>/`. Nx cachea builds, tests y 
 
 Cada app se construye y despliega como un contenedor Nginx independiente. El `Dockerfile` es multi-stage y se parametriza con el build-arg `APP`:
 
-1. **Stage `builder`** (node:20-alpine): `npm ci` + `npx nx build ${APP} --configuration=production --parallel=1`.
+1. **Stage `builder`** (node:24-alpine): `npm ci` + `npx nx build ${APP} --configuration=production --parallel=1`.
 2. **Stage `runtime`** (nginx:1.27-alpine): copia `dist/apps/${APP}` y la config de `podman/nginx.conf`.
 
 ```bash
@@ -337,6 +338,97 @@ podman stats --no-stream    # CPU/memoria (~5-10 MB por Nginx)
 podman port soluciones-oficina-shell-1
 podman network inspect soluciones-oficina_soluciones-oficina
 ```
+
+### Personalización de cada contenedor (memoria, CPU, volumetría)
+
+Toda la personalización se hace **por servicio** en `compose.yaml`, así que cada microfrontend puede tener límites y configuración distintos según su carga.
+
+#### Memoria y CPU
+
+```yaml
+services:
+  mf-cuentas:
+    build: ...
+    ports:
+      - "4201:80"
+    mem_limit: 256m          # tope duro de RAM
+    mem_reservation: 64m     # reserva mínima garantizada
+    cpus: 0.5                # medio núcleo máximo
+    restart: unless-stopped  # se reinicia solo si falla
+```
+
+Referencia de dimensionamiento: cada contenedor es un Nginx sirviendo estáticos y consume ~5–10 MB en reposo, por lo que 128–256 MB por contenedor es holgado. Se puede asignar más al microfrontend de mayor tráfico y menos al resto.
+
+> **macOS:** los contenedores viven dentro de la VM de Podman, que impone el techo global de memoria (2 GiB por defecto, visible como `LIMIT` en `podman stats`). Los límites por contenedor reparten esa memoria; para ampliar el techo:
+>
+> ```bash
+> podman machine stop
+> podman machine set --memory 4096 --cpus 4
+> podman machine start
+> ```
+
+#### Volumetría (capacidad de tráfico)
+
+La capacidad de peticiones se ajusta en `podman/nginx.conf`. Para más tráfico, agregar compresión y caché de estáticos:
+
+```nginx
+# Compresión (reduce ~70% el peso de los bundles JS)
+gzip on;
+gzip_types application/javascript text/css application/json;
+
+# Los bundles tienen hash en el nombre: se pueden cachear "para siempre"
+location ~* \.(js|mjs|css|png|svg|woff2)$ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+}
+```
+
+Para configs distintas por microfrontend (ej. caché más agresiva en el módulo más visitado), crear `podman/nginx-<app>.conf` y copiar una u otra en el Dockerfile según el build-arg `APP`.
+
+Si un contenedor se queda corto, se escala horizontalmente con `podman compose up -d --scale mf-cuentas=3`, aunque eso requiere un balanceador delante (en producción real lo resuelve Kubernetes/OpenShift, no compose).
+
+#### Healthchecks y arranque ordenado
+
+```yaml
+  mf-cuentas:
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/remoteEntry.mjs"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+```
+
+Con healthchecks, el `depends_on` del shell puede esperar a que los remotos estén realmente listos y no solo arrancados:
+
+```yaml
+  shell:
+    depends_on:
+      mf-cuentas:
+        condition: service_healthy
+      mf-gestion:
+        condition: service_healthy
+```
+
+#### Volúmenes (montajes de disco)
+
+Para estáticos normalmente no se necesitan (el build va dentro de la imagen), pero son útiles en dos casos:
+
+```yaml
+    volumes:
+      # Cambiar la config de Nginx sin reconstruir la imagen
+      - ./podman/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Persistir los logs de acceso fuera del contenedor
+      - ./logs/mf-cuentas:/var/log/nginx
+```
+
+#### Verificar que los límites quedaron aplicados
+
+```bash
+podman inspect soluciones-oficina-mf-cuentas-1 --format '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}'
+podman stats --no-stream    # el LIMIT ahora muestra el tope del contenedor, no el de la VM
+```
+
+> **Importante:** los cambios de `compose.yaml` requieren recrear los contenedores (`podman compose up -d`); los de `nginx.conf` o `Dockerfile` requieren reconstruir las imágenes (`podman compose up --build -d`).
 
 ### Checklist de despliegue
 

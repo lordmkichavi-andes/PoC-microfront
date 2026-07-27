@@ -1,5 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 /**
  * Modal única de error del shell, parametrizada por origen.
@@ -9,8 +15,8 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'so-modal-error',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './so-modal-error.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './so-modal-error.component.css',
 })
 export class SoModalErrorComponent {
@@ -20,6 +26,13 @@ export class SoModalErrorComponent {
   /** Microfrontend u origen que disparó el error, ej. "cuentas", "gestion" */
   @Input() origen = '';
   @Output() closed = new EventEmitter<void>();
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.open) {
+      this.onClose();
+    }
+  }
 
   onClose(): void {
     this.closed.emit();

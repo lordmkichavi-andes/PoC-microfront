@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Inject, Injectable, InjectionToken } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export const SO_API_BASE_URL = new InjectionToken<string>('SO_API_BASE_URL');
@@ -14,10 +14,8 @@ export interface SoApiResponse<T = unknown> {
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  constructor(
-    private readonly http: HttpClient,
-    @Inject(SO_API_BASE_URL) private readonly baseUrl: string
-  ) {}
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = inject(SO_API_BASE_URL);
 
   get<T>(path: string): Observable<SoApiResponse<T>> {
     return this.http.get<SoApiResponse<T>>(`${this.baseUrl}${path}`);

@@ -1,11 +1,10 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'so-stepper',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './so-stepper.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './so-stepper.component.css',
 })
 export class SoStepperComponent {

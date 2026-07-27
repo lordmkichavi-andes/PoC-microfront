@@ -6,13 +6,11 @@
 <div class="so-layout">
   <nav class="so-sidebar">
     <a routerLink="/" routerLinkActive="so-sidebar__link--active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-    <a
-      *ngFor="let modulo of session.modulosHabilitados()"
-      [routerLink]="modulo.ruta"
-      routerLinkActive="so-sidebar__link--active"
-    >
-      {{ modulo.label }}
-    </a>
+    @for (modulo of session.modulosHabilitados(); track modulo.id) {
+      <a [routerLink]="modulo.ruta" routerLinkActive="so-sidebar__link--active">
+        {{ modulo.label }}
+      </a>
+    }
   </nav>
 
   <main class="so-content">

@@ -1,15 +1,15 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SessionStore } from '@soluciones-oficina/core';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   selector: 'so-home',
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './home.component.css',
 })
 export class HomeComponent {
-  constructor(readonly session: SessionStore) {}
+  readonly session = inject(SessionStore);
 }

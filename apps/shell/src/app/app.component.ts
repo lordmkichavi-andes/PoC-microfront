@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
 import { SoModalErrorComponent } from '@soluciones-oficina/ui';
 import { ErrorModalStore, SessionStore } from '@soluciones-oficina/core';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, SoModalErrorComponent],
+  imports: [RouterModule, RouterLink, RouterLinkActive, SoModalErrorComponent],
   selector: 'so-root',
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.component.css',
 })
 export class AppComponent {
   title = 'shell';
 
-  constructor(readonly session: SessionStore, readonly errorModal: ErrorModalStore) {}
+  readonly session = inject(SessionStore);
+  readonly errorModal = inject(ErrorModalStore);
 }

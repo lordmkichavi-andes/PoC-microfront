@@ -1,10 +1,8 @@
 <ol class="so-stepper">
-  <li
-    *ngFor="let step of steps; let i = index"
-    class="so-stepper__item"
-    [class]="'so-stepper__item--' + stepState(i)"
-  >
-    <span class="so-stepper__index">{{ i + 1 }}</span>
-    <span class="so-stepper__label">{{ step }}</span>
-  </li>
+  @for (step of steps; track step; let i = $index) {
+    <li class="so-stepper__item" [class]="'so-stepper__item--' + stepState(i)">
+      <span class="so-stepper__index">{{ i + 1 }}</span>
+      <span class="so-stepper__label">{{ step }}</span>
+    </li>
+  }
 </ol>
