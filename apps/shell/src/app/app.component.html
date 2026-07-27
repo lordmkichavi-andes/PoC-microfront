@@ -1,0 +1,29 @@
+<header class="so-header">
+  <img src="assets/imgs/LogoV2.png" alt="AV Villas" class="so-header__logo" />
+  <span class="so-header__title">Soluciones de Oficina</span>
+</header>
+
+<div class="so-layout">
+  <nav class="so-sidebar">
+    <a routerLink="/" routerLinkActive="so-sidebar__link--active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a
+      *ngFor="let modulo of session.modulosHabilitados()"
+      [routerLink]="modulo.ruta"
+      routerLinkActive="so-sidebar__link--active"
+    >
+      {{ modulo.label }}
+    </a>
+  </nav>
+
+  <main class="so-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<so-modal-error
+  [open]="errorModal.open()"
+  [codigo]="errorModal.codigo()"
+  [mensaje]="errorModal.mensaje()"
+  [origen]="errorModal.origen()"
+  (closed)="errorModal.hide()"
+></so-modal-error>

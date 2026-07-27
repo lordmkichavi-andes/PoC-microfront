@@ -1,0 +1,12 @@
+<div class="so-modal-error__backdrop" *ngIf="open" (click)="onClose()">
+  <div class="so-modal-error__panel" (click)="$event.stopPropagation()" role="alertdialog" aria-modal="true">
+    <div class="so-modal-error__header">
+      <span class="so-modal-error__title">Ha ocurrido un error</span>
+      <button class="so-modal-error__close" type="button" (click)="onClose()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="so-modal-error__body">
+      <p class="so-modal-error__mensaje">{{ mensaje }}</p>
+      <p class="so-modal-error__meta">Código: {{ codigo }} · Origen: {{ origen }}</p>
+    </div>
+  </div>
+</div>

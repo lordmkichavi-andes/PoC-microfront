@@ -1,0 +1,628 @@
+body {
+	font-family: 'Lato', sans-serif;
+	margin: 0 auto;
+	width: 100%;
+	height: auto;
+	padding: 0px;
+}
+
+.container {
+	width: 940px;
+	height: auto;
+	margin: 0 auto;
+}
+
+
+a {
+	text-decoration: none;
+	color: #FF0014;
+	font-size: 16px;
+}
+
+
+
+/* ESTILOS DE TEXTO */
+
+.titulos {
+	font-size: 45px;
+	color: #1A3856;
+	font-weight: 900;
+}
+
+.titulos_v2 {
+	font-size: 20px;
+	color: #1A3856;
+	font-weight: 900;
+}
+
+.titulos_v3 {
+	font-size: 18px;
+	color: #1A3856;
+	font-weight: 900;
+}
+
+.etiquetas {
+	font-size: 16px;
+	font-weight: 700;
+	color: #1A3856;
+}
+
+.etiquetas_v2 {
+	font-size: 13px;
+	font-weight: 700;
+	color: #1A3856;
+}
+
+.subtitulos {
+	font-size: 18px;
+	font-style: italic;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.subtitulos_2 {
+	font-size: 16px;
+	font-style: italic;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.subtitulos_v3 {
+	font-size: 12px;
+	font-style: italic;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.textos {
+	font-size: 18px;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.textos_v2 {
+	font-size: 16px;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.textos_v3 {
+	font-size: 12px;
+	font-weight: 400;
+	color: #1A3856;
+}
+
+.textos-inactivos {
+	font-size: 18px;
+	font-weight: 400i;
+	color: #B3B3B3;
+}
+
+/* ESTILOS COLORES */
+
+.cajas {
+    width: 100%;
+    height: 70px;
+    margin: 0 auto;
+}
+
+.color_1 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #FF0014;
+    position: absolute;
+    float: left;
+}
+
+.color_2 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #1A3856;
+    position: absolute;
+    float: left;
+    margin-left: 90px;
+}
+
+.color_3 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #122738;
+    position: absolute;
+    float: left;
+    margin-left: 180px;
+}
+
+.color_4 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #A8E0FF;
+    position: absolute;
+    float: left;
+    margin-left: 270px;
+}
+
+.color_5 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #234D70;
+    position: absolute;
+    float: left;
+    margin-left: 360px;
+}
+
+.color_6 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #E2E2E2;
+    position: absolute;
+    float: left;
+    margin-left: 450px;
+}
+
+.color_7 {
+    display: block;
+    width: 70px;
+    height: 70px;
+    background-color: #B3B3B3;
+    position: absolute;
+    float: left;
+    margin-left: 540px;
+}
+
+
+
+
+
+
+/* ESTILOS INPUTS */
+
+.input-vacio {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #1A3856;
+	width: 34%;
+}
+
+.input-error {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #FF0014;
+	width: 34%;
+	color: #FF0014;
+	font-style: italic;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+
+.input-activo {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #A8E0FF;
+	width: 34%;
+	color: #1A3856;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+
+.input-nota {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #1A3856;
+	width: 34%;
+	color: #B3B3B3;
+	font-style: italic;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+
+.input-completo {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #1A3856;
+	width: 34%;
+	color: #1A3856;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.input-inactivo {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #B3B3B3;
+	width: 34%;
+	color: #B3B3B3;
+	font-style: italic;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+
+/* ESTILOS DROPDOWN */
+
+.flecha1.actv{
+	background-image: url(flecha1.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.flecha1{
+	background-image: url(flecha.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+.flecha2.actv{
+	background-image: url(flecha1.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.flecha2{
+	background-image: url(flecha.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+.flecha4.actv{
+	background-image: url(flecha1.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.flecha4{
+	background-image: url(flecha.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+.flecha3.actv{
+	background-image: url(flecha1.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.flecha3{
+	background-image: url(flecha.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.input-Dropdown-Cerrado {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #1A3856;
+	width: 35%;
+	color: #B3B3B3;
+	font-size: 16px;
+	font-weight: 400i;
+	font-style: italic;
+    -webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+
+.input-Dropdown-Error {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #FF0014;
+	width: 35%;
+	color: #FF0014;
+	font-size: 16px;
+	font-weight: 400i;
+	font-style: italic;
+    -webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+
+.input-Dropdown-Abierto {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #A8E0FF;
+	width: 35%;
+	color: #B3B3B3;
+	font-size: 16px;
+	font-weight: 400i;
+	font-style: italic;
+    -webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.input-Dropdown-Abierto option {
+	color: #1A3856;
+	font-style: normal;
+}
+
+.input-Dropdown-Seleccionado {
+	border-radius: 5px;
+	padding: 10px 15px;
+	border: 1px solid #1A3856;
+	width: 35%;
+	color: #1A3856;
+	font-size: 16px;
+	font-weight: 700;
+	font-style: normal;
+    -webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.input-Dropdown-Seleccionado option {
+	color: #1A3856;
+	font-style: normal;
+}
+
+
+
+
+
+/* ESTILOS BOTONES */
+
+.boton-default-v2 {
+    width: 218px;
+    height: auto;
+    border-radius: 2px;
+    color: #FF0014;
+    padding: 10px 54px;
+    border: 1px solid #FF0014;
+    margin-top: 20px;
+}
+
+
+#button a:hover {
+    width: 218px;
+    height: auto;
+    border-radius: 4px;
+    color: white;
+    padding: 10px 54px;
+    border: 1px solid #FF0014;
+    background-color: #FF0014;
+}
+
+#button a:active {
+    width: 218px;
+    height: auto;
+    border-radius: 4px;
+    color: white;
+    padding: 10px 54px;
+    border: 1px solid #A8E0FF;
+    background-color: #A8E0FF;
+}
+
+
+.boton-inactive {
+	width: 218px;
+	height: auto;
+	border-radius: 2px;
+	border: 1px solid #B3B3B3;
+	color: #B3B3B3;
+	background-color: #E2E2E2;
+	padding: 10px 0;
+	font-size: 16px;
+}
+
+
+/* Rounded sliders */
+
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "No";
+  text-align: center;
+  padding-top: 2px;
+  font-size: 16px;
+  height: 23px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  color: #1A3856;
+  font-weight: 700;
+  background-color: white;
+  border: 1px solid #1A3856;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #A8E0FF;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #A8E0FF;
+}
+
+input:checked + .slider:before  {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+  background-color: #ffffff;
+  content: "Si";
+  left: 3px;
+  bottom: 4px;
+  border: 1px solid #1A3856;
+}
+
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+
+
+
+/* Customize the label (the container) */
+.container_2 {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  color:  #1A3856;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default radio button */
+.container_2 input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Customize the label (the container) */
+.container_3 {
+  display: inline-block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  color:  #1A3856;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default radio button */
+.container_3 input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom radio button */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: white;
+  border: 1px solid #1A3856;
+  border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+  background-color: white;
+}
+
+/* When the radio button is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  background-color: white;
+  border: 1px solid #1A3856;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container_2 input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container_3 input:checked ~ .checkmark:after {
+  display: block;
+}
+
+
+/* Style the indicator (dot/circle) */
+.container_2 .checkmark:after {
+  top: 5px;
+  left: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FF0014;
+}
+
+/* Style the indicator (dot/circle) */
+.container_3 .checkmark:after {
+  top: 5px;
+  left: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FF0014;
+}
+
+
+/* Style the indicator (dot/circle) */
+.container_3 .checkmark:after {
+  top: 5px;
+  left: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FF0014;
+}
+
+
+.right {
+    width: 15%;
+    height: auto;
+    float: left;
+    text-align: center;
+}
+
+.left {
+    width: 10%;
+    height: auto;
+    float: left;
+    padding-top: 20px;
+    text-align: center;
+}
+
+select::-ms-expand {
+    display: none;
+}

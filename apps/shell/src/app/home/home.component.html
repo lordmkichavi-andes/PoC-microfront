@@ -1,0 +1,9 @@
+<div class="home">
+  <h1>Soluciones de Oficina</h1>
+  <p>Bienvenido, {{ session.usuario().nombre }}.</p>
+  <ul class="home__modulos">
+    <li *ngFor="let modulo of session.modulosHabilitados()">
+      <a [routerLink]="modulo.ruta">{{ modulo.label }}</a>
+    </li>
+  </ul>
+</div>

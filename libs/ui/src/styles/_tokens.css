@@ -1,0 +1,46 @@
+/**
+ * Design tokens — Soluciones de Oficina
+ * Extraídos de insumos/EstilosImagenes/css/estilosV2.css y aplicaciones.css
+ * (línea gráfica actual del banco AV Villas / HCL Leap).
+ */
+:root {
+  /* Color — marca */
+  --so-color-primary: #1a3856;
+  --so-color-primary-alt: #1a3853;
+  --so-color-secondary: #234d70;
+  --so-color-text: #122738;
+  --so-color-accent: #a8e0ff;
+
+  /* Color — estado */
+  --so-color-error: #ff0014;
+  --so-color-error-alt: #ff3b30;
+  --so-color-success: #4dd865;
+  --so-color-info: #007aff;
+  --so-color-info-alt: #2196f3;
+
+  /* Color — neutros */
+  --so-color-white: #ffffff;
+  --so-color-gray-light: #e2e2e2;
+  --so-color-gray: #cccccc;
+  --so-color-gray-dark: #b3b3b3;
+
+  /* Tipografía */
+  --so-font-family: 'Lato', Arial, sans-serif;
+  --so-font-family-bold: 'Lato-Bold', Arial, sans-serif;
+  --so-font-size-base: 16px;
+  --so-font-size-label: 18px;
+  --so-font-size-title: 20px;
+
+  /* Radios y espaciados (tomados de los border-radius recurrentes del banco) */
+  --so-radius-sm: 2px;
+  --so-radius-md: 4px;
+  --so-radius-lg: 8px;
+  --so-space-xs: 4px;
+  --so-space-sm: 8px;
+  --so-space-md: 16px;
+  --so-space-lg: 24px;
+  --so-space-xl: 32px;
+
+  /* Sombra estándar de tarjetas/formularios */
+  --so-shadow-card: 0 2px 8px rgba(18, 39, 56, 0.15);
+}

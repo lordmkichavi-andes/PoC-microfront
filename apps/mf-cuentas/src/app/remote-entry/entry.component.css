@@ -1,0 +1,41 @@
+.cuentas-flow {
+  font-family: var(--so-font-family);
+  color: var(--so-color-text);
+  padding: var(--so-space-lg);
+  max-width: 640px;
+}
+
+.cuentas-flow h1 {
+  font-size: var(--so-font-size-title);
+  color: var(--so-color-primary);
+}
+
+.cuentas-flow__form {
+  margin: var(--so-space-lg) 0;
+}
+
+.cuentas-flow__form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--so-space-xs);
+  margin-bottom: var(--so-space-md);
+  font-size: var(--so-font-size-label);
+}
+
+.cuentas-flow__form input,
+.cuentas-flow__form select {
+  padding: var(--so-space-sm);
+  border: 1px solid var(--so-color-secondary);
+  border-radius: var(--so-radius-sm);
+  font-family: var(--so-font-family);
+}
+
+.cuentas-flow__ok {
+  color: var(--so-color-success);
+  font-weight: bold;
+}
+
+.cuentas-flow__actions {
+  display: flex;
+  gap: var(--so-space-sm);
+}

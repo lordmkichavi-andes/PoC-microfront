@@ -1,0 +1,40 @@
+services:
+  mf-cuentas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: mf-cuentas
+    ports:
+      - "4201:80"
+    networks:
+      - soluciones-oficina
+
+  mf-gestion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: mf-gestion
+    ports:
+      - "4202:80"
+    networks:
+      - soluciones-oficina
+
+  shell:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: shell
+    ports:
+      - "4200:80"
+    depends_on:
+      - mf-cuentas
+      - mf-gestion
+    networks:
+      - soluciones-oficina
+
+networks:
+  soluciones-oficina:
+    driver: bridge

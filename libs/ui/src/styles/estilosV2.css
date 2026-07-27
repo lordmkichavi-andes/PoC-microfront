@@ -1,0 +1,1534 @@
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  src: ../fonts/Lato-Bold.ttf;
+}
+
+
+.lotusBanner {
+display: none; 
+}
+/* Single form launch layout */
+.lfMn .lfAppForm .lfAppFormArea .lfAppMainArea .lfBanner,
+.lfFormBody .lfFormBox .lfFormFooter .lfFormTitleBar .lfMn.lfSingleFormArea{
+    font-family:'Lato-Regular' sans-serif !important;
+    -moz-box-shadow: 5px 5px 12px #ffa133 !important;
+    -webkit-box-shadow: 5px 5px 12px #e9ff33 !important;
+    box-shadow: 5px 5px 12px #ed33ff !important;
+    margin-right: auto !important; 
+    margin-left: auto !important;   
+ }
+/* externas  Marcador*/
+
+ .lfMn .dijitPlaceHolder{
+    font-family:'Lato-Regular' sans-serif !important;
+    /*position: inherit !important;*/
+    color : #b3b3b3 !important;
+ }
+
+/* externas  Text box*/
+.lfMn .dijitTextBox{
+    height: 20px !important;
+    background-color: #FFFFFF !important;
+    text-transform: uppercase !important;
+    border-color: #234D70 !important;
+    border-radius: 2px !important;
+}
+
+/* esternas combo box */
+body:not(.dj_a11y) .lfMn.lotusui30 select {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #122738 !important;
+    height: 30px !important;
+    background-color: #FFFFFF !important;
+    text-transform: uppercase !important;
+    border-color: #234D70 !important;
+    border-radius: 2px !important;
+    max-width: 90% !important;
+
+}
+
+
+
+/*Form items - general */
+.lfMn .lfFormField{
+    color: #122738 !important;
+ }
+.lfMn .lfFormFieldError {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #FF0014 !important;
+    font-weight: normal !important;
+ }
+.lfMn .lfFormFieldHint {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    color: #A8E0FF !important;
+   
+    font-weight: normal !important;
+ }
+.lfMn .lfFormFieldRequiredMarker{
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    color: #FF0014 !important;
+    font-weight: normal !important;
+ }
+.lfMn .lfFormLabel {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #122738 !important;
+    font-weight: normal !important;
+ }
+
+/* Section */
+.lfMn .lfFormFieldSection {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #234D70 !important;
+    font-weight: normal !important;
+    background: #ffffff !important;
+ }
+.lfMn .lfFormFieldSectionBody  {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #122738 !important;
+    font-weight: normal !important;
+    background: #ffffff !important;
+ }
+.lfMn .lfFormFieldSectionTitle  {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 20px !important;  
+    color: #122738 !important;
+    font-weight: normal !important;
+    background: #ffffff !important; 
+    border-radius: 8px !important;
+    
+ }
+ .lfMn .lfFormFieldSectionTitle .lfFormLabel {
+    color: #FF0014 !important;
+    border-radius: 8px !important;
+ }
+ .lfMn .lfFormFieldTab
+ {
+    border-radius: 4px !important;
+ }
+ .lfMn.lotusui30dojo .lfAppFormArea .dijitTabListWrapper.dijitTabContainerTopNone {
+    border: #E2E2E2 !important;
+}
+
+.lfMn.lotusui30 .dijitTabContainerTop-tabs, .lfMn.lotusui30 .dijitTabContainerBottom-tabs {
+    border-bottom: 1px solid #ffff !important;
+}
+
+ .lfMn .lfFormFieldTabFolder .lfFormFieldTabContent, .lfMn .lfTabFolder .lfTabContent 
+ {
+    border-top: 1px solid #cccccc !important;
+    border-radius: 8px !important;
+ }
+ .lfMn .lfFormFieldSection {
+    border-radius: 8px !important;
+ }
+ /* TABLAS */
+ .dojoxGridHeader .dojoxGridCell {
+    background: #ffffff !important;
+    color:#FF0014 !important; 
+}
+
+.lfMn.lotusui30 .lotusDialog .lotusDialogHeader {
+    border: 1px solid #FF0014 !important;
+    font-size: 20px !important;
+    color: #FF0014 !important;
+    font-weight: normal !important;
+    background: #ffffff !important;
+}
+.lfMn.lotusui30 .lotusDialog .lotusHeading {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 20px !important;
+    color: #FF0014 !important;
+    font-weight: normal !important;
+    border: #FF0014 !important;
+}
+/* Survey */
+.lfMn .lfFormFieldSurvey {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #234D70 !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfFormFieldSurveyQuestion{
+    color: #A8E0FF !important;
+ }
+ .lfMn .lfFormFieldSuveyQuestionText {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #122738 !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfFormFieldSurveyTable .lfFormFieldSurveyTitle  {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 20px !important;  
+    color: #1A3856 !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfFormRequired{
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 20px !important;
+    color: #FF0014 !important;
+    font-weight: normal !important;
+ }
+
+ /* Tabbed Folder */
+ .lfMn  .lfFormFieldTab {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    font-weight: normal !important;
+    background:#ffffff  !important;
+    color: #FF0014  !important;
+    
+    
+ }
+ .lfMn  .lfFormFieldTab.lfFormFieldTabChecked {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    font-weight: normal !important;
+    background:#FF0014  !important;
+    
+    color: #FFFFFF  !important;
+ }
+ .lfMn  .lfFormFieldTab.lfFormFieldTabFolder {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    font-weight: normal !important;
+    background:#FFFFFF  !important;
+    
+    color: #FF0014  !important;
+ }
+
+/*Buttons*/
+
+.lfMn.lotusui30dojo  .dijitButton
+{
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #FF0014  !important;
+    padding: 6px 45px 6px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #FF0014 !important;
+    border-radius: 2px !important;
+    background: white !important;
+}
+.lfMn.lotusui30dojo  .dijitButtonHover
+{
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #FFFFFF !important;
+    padding: 6px 45px 6px !important;
+    background-color: #FF0014 !important;
+    border: 1px solid #FF0014 !important;
+    border-radius: 2px !important;
+}
+
+.lfMn.lotusui30dojo  .dijitButtonActive
+{
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #FFFFFF !important;
+    padding: 6px 45px 6px !important;
+    background-color: #A8E0FF !important;
+    border: 1px solid #A8E0FF !important;
+    border-radius: 2px !important;
+}
+
+.lfMn.lotusui30dojo .dijitButtonDisabled
+{
+
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 16px !important;
+    color: #B3B3B3  !important;
+    padding: 6px 45px 6px !important;
+    background-color: #E2E2E2 !important;
+    border: 1px solid #B3B3B3 !important;
+    border-radius: 2px !important;
+}
+
+/*Dialogs*/
+.lfMn .lfDialog {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;
+    color: #A8E0FF !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfDialog.lfDialogContent {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 12px !important;  
+    color: #1A3856 !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfDialog.lfDialogFooter {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #234D70 !important;
+    font-weight: normal !important;
+ }
+ .lfMn .lfDialog.lfDialogTitle {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 18px !important;  
+    color: #1A3856 !important;
+    font-weight: normal !important;
+ }
+
+ /* text*/
+ .lfMn .lfFormFieldRichText
+ {
+    font-family:'Lato-Regular' sans-serif !important;
+    font-size: 20px !important;  
+    color: #1a3856 !important;
+    font-weight: normal !important;
+ }
+
+ /* checkbox radio */
+ 
+ .lfMn .dijitCheckBox, .dijitRadio, .dijitCheckBoxInput {
+    width: 20px !important;
+    height: 20px !important;
+ }
+
+/* Se agrega Toggle
+  /* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {display:none;}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+} 
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 66px;
+  height: 28px;
+}
+
+.switch input {display:none;}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #B3B3B3;
+  -webkit-transition: .4s;
+  transition: .4s;
+   border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #A8E0FF;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(38px);
+}
+
+/*------ ADDED CSS ---------*/
+.slider:after
+{
+ content:'No';
+ color: white;
+ display: block;
+ position: absolute;
+ transform: translate(-50%,-50%);
+ top: 50%;
+ left: 50%;
+ font-size: 10px;
+ font-family: Verdana, sans-serif;
+}
+
+input:checked + .slider:after
+{  
+  content:'Si';
+}
+
+/*--------- END --------*/
+
+/*--------- ENMASCARA-----*/
+.datasen
+{
+display:none
+}
+.TextAreap
+{
+    height: 25px !important;
+    background-color: #FFFFFF !important;
+    text-transform: uppercase !important;
+    border:1px solid #234D70 !important;
+    border-radius: 2px !important;
+    max-width: 15em;
+    width: 90% !important;
+    padding-top: 3px;
+    padding-bottom: 3px;
+
+}
+/*--------- TABLA PRODUCTO ACTIVO*/
+.Productscred {
+padding: 1.5rem!important; 
+text-align: center!important; 
+box-shadow: 0 0 30px -10px rgba(0, 0, 0, 0.1); 
+background: #fff; 
+border: 1px solid #CCCCCC !important;
+margin-right: 15px;
+}
+/*--------- TABLA DOCUMENTOS-----*/
+.tg  {
+border-collapse:collapse;
+border-spacing:0;
+
+table-layout: fixed;
+}
+.tg th{font-family:Arial, sans-serif;
+font-size:16px;
+font-weight:normal;
+padding:10px 5px;
+border-style:solid;
+border-width:0px;
+overflow:hidden;
+word-break:normal;
+border-top-width:0px;
+border-bottom-width:3px;
+border-color:red;
+font-weight:bold;color:rgb(0, 0, 128);
+}
+
+.tg .th-id{
+text-align: center;
+}
+
+.tg .tg-hj{text-align:left;
+/*vertical-align:top*/
+width: 400px;
+word-wrap: break-word;
+}
+.tg .tg-hj2{text-align:left;
+  /*vertical-align:top*/
+  width: 320px;
+  word-wrap: break-word;
+  }
+/*--------- Celda id de medio de manejo-----*/
+
+.tg .tg-mdm{text-align:left;
+/*vertical-align:top*/
+width: 290px;
+height: 10px; /*Aqu? el Alto*/
+word-wrap: break-word;
+}
+
+.tg .tg-it{
+width: 50px; /*Aqu? va el ancho de la Celda*/
+height: 10px; /*Aqu? el Alto*/
+}
+.tg .tg-it2{
+  width: 30px; /*Aqu? va el ancho de la Celda*/
+  height: 10px; /*Aqu? el Alto*/
+}
+.tg .tg-da{
+width: 5px; /*Aqu? va el ancho de la Celda*/
+height: 10px; /*Aqu? el Alto*/
+display: none;
+}
+
+/*--------- Espacio Togle documentos-----*/
+.esp{width: 5px;
+ height: 5px;}
+/*--------- TABLA DOCUMENTOS-----*/
+
+/*--------- MEDIDAS DE IFRAME CLIENTE CHROME / PARA IE DEBE SER SOBRE EL IFRAME------------*/
+.IframeRespcli {
+  max-width: 100%;
+  height: 2500px;
+}
+
+.IframeRespcli iframe {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/*--------- MEDIDAS DE IFRAME GENRAL CHROME / PARA IE DEBE SER SOBRE EL IFRAME------------*/
+.IframeResp {
+  max-width: 100%;
+  height: 1360px;
+}
+
+.IframeResp iframe {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/*---------  CSS RADIO BUTTONS DEPENDIENTES ----------------------------------------------*/
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: white;
+    border: 1px solid #1A3856;
+    border-radius: 50%;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.container_3 {
+    display: inline-block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #1A3856;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Style the indicator (dot/circle) */
+.container_3 .checkmark:after {
+  top: 5px;
+  left: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #FF0014;
+}
+
+/* Hide the browser's default radio button */
+.container_3 input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container_3 input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+  background-color: white;
+}
+
+/* When the radio button is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  background-color: white;
+  border: 1px solid #1A3856;
+}
+
+
+.right {
+    width: 15%;
+    height: auto;
+    float: left;
+    text-align: center;
+}
+
+.left {
+    width: 10%;
+    height: auto;
+    float: left;
+    padding-top: 25.6px;
+    text-align: center;
+    margin-left: 30px;
+    margin-right: 60px;
+
+}
+
+.texts_radiobt {
+	font-size: 18px;
+	font-weight: 400;
+	color: #1A3856;
+        margin-top: 25px !important;
+        margin-left: 0px !important;
+}
+
+.PregAseg{
+        margin-top: -40px;
+}
+/*---------  CSS PARA DISPOSITIVOS MOVILES--------*/
+
+@media only screen and (max-width: 580px)
+{
+.left {
+    width: 10%;
+    height: auto;
+    float: left;
+    padding-top: 25.6px;
+    text-align: center;
+    margin-left: 90px;
+    margin-right: 60px;
+
+}
+
+.texts_radiobt {
+	font-size: 18px;
+	font-weight: 400;
+	color: #1A3856;
+        margin-top: 25px !important;
+        margin-left: -10px !important;
+}
+
+.PregAseg{
+        margin-top: -30px !important;
+}
+}
+/*---------  FIN CSS RADIO BUTTONS DEPENDIENTES ----------------------------------------------*/
+
+/*-----------------------CSS BOTON DE SOLICITUD DE PRODUCTOS ACTIVO------------------------*/
+
+.SolProductact button {
+  font-family:'Lato-Regular' sans-serif !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  -moz-border-radius: 2px;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  border: none;
+  outline: none;
+  font: inherit;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #007aff;
+  font-weight: 300;
+  font-size: 16px;
+  -moz-border-radius: 0px;
+  -webkit-border-radius: 0px;
+  border-radius: 0px;
+  /*  &:last-child {
+      border-color: red;
+      margin-bottom: 0;
+    }*/
+}
+.SolProductact button:hover {
+  text-decoration: underline;
+}
+.SolProductact button.button-border {
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  padding: 10px 12px 8px 12px;
+  border: 1px solid #007aff;
+}
+.SolProductact button.button-border:hover {
+  background: #007aff;
+  color: #ffffff;
+  text-decoration: none;
+}
+.SolProductact button.button-success {
+  color: #4dd865;
+  border-color: #4dd865;
+}
+.SolProductact button.button-success:hover {
+  background: #4dd865;
+}
+.SolProductact button.button-error {
+  color: #ff3b30;
+  border-color: #ff3b30;
+}
+.SolProductact button.button-error:hover {
+  background: #ff3b30;
+}
+.SolProductact button.button-error:active {
+  color: #FFFFFF !important;
+  background-color: #A8E0FF !important;
+  border: 1px solid #A8E0FF !important;
+}
+
+/*-----------------------CSS DE LOS MODALES DE MENSAJES EMERGENTES-------------------------*/
+.modal button {
+  font-family:'Lato-Regular' sans-serif !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  font: inherit;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #007aff;
+  font-weight: 300;
+  font-size: 16px;
+  -moz-border-radius: 0px;
+  -webkit-border-radius: 0px;
+  border-radius: 0px;
+  /*  &:last-child {
+      border-color: red;
+      margin-bottom: 0;
+    }*/
+}
+.modal button:hover {
+  text-decoration: underline;
+}
+.modal button.button-border {
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  padding: 10px 12px 8px 12px;
+  border: 1px solid #007aff;
+}
+.modal button.button-border:hover {
+  background: #007aff;
+  color: #ffffff;
+  text-decoration: none;
+}
+.modal button.button-success {
+  color: #4dd865;
+  border-color: #4dd865;
+}
+.modal button.button-success:hover {
+  background: #4dd865;
+}
+.modal button.button-error {
+  color: #ff3b30;
+  border-color: #ff3b30;
+}
+.modal button.button-error:hover {
+  background: #ff3b30;
+}
+
+.modal button.button-error:active {
+  color: #FFFFFF !important;
+  background-color: #A8E0FF !important;
+  border: 1px solid #A8E0FF !important;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  width: 400px;
+  height: auto;
+  margin-left: -200px;
+  margin-top: -150px;
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 5px;
+  z-index: 100;
+  border-left: 3px solid #234D70;
+  border-right: 3px solid #234D70;
+  border-top: 3px solid #234D70;
+  border-bottom: 2px solid #234D70;
+  font-family:'Lato-Bold' sans-serif !important;
+  font-size: 16px !important;
+  color: #122738 !important; 
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  }
+
+  .modalProgressbar {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  width: 400px;
+  height: auto;
+  margin-left: -200px;
+  margin-top: -150px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  }
+  
+@media only screen and (max-width: 570px)
+{
+.modal
+{
+  left: 57.5%;
+  width: 290px;
+}
+
+.stepsvisible
+{
+  display: none;
+}
+
+}
+
+.modal.active {
+  display: block;
+}
+.modal header {
+  position: relative;
+}
+.modal h2 {
+  text-align: center;
+}
+.modal .close {
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  margin: 10px;
+}
+
+.modal .pull-right {
+  float: right;
+}
+
+
+.modal .pull-center {
+    text-align: center !important;
+    margin-top:10px !important;
+    padding-left: 0px !important;
+    margin-left: 0px !important;
+
+}
+
+.modal .pull-center >li {
+    display: inline-block;
+    padding: 5px 10px !important;
+    margin: 2px !important;
+}
+
+.modal.active {
+  display: block;  
+}
+.modal header {
+  position: relative;
+}
+.modal h2 {
+  text-align: center;
+}
+
+.blocker.active {
+position: absolute;
+top: 0px;
+left: 0px;
+height:100%;
+width:100%;        
+z-index: 50;
+}
+
+.close {
+  cursor: pointer;
+}
+.close:after, .close:before {
+  content: "";
+  height: 20px;
+  width: 20px;
+  border-top: 1px solid #000;
+  position: absolute;
+  top: 7px;
+  right: -8px;
+  -webkit-transform: rotate(-45deg);
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(sizingMethod='auto expand', M11=0.70711, M12=0.70711, M21=-0.70711, M22=0.70711)";
+  filter: progid:DXImageTransform.Microsoft.Matrix(sizingMethod='auto expand', M11=0.70711, M12=0.70711, M21=-0.70711, M22=0.70711);
+}
+.close:before {
+  right: 6px;
+  -webkit-transform: rotate(45deg);
+  -moz-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  -o-transform: rotate(45deg);
+  transform: rotate(45deg);
+  -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(sizingMethod='auto expand', M11=0.70711, M12=0.70711, M21=-0.70711, M22=0.70711)";
+  filter: progid:DXImageTransform.Microsoft.Matrix(sizingMethod='auto expand', M11=0.70711, M12=0.70711, M21=-0.70711, M22=0.70711);
+}
+.close:hover {
+  opacity: 0.3;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
+  filter: alpha(opacity=30);
+}
+
+  .modal.h1 {
+    font-weight: 100;
+    font-size: 45px;
+    color: #007aff;
+  }
+
+/*-----------------------CSS ICONOS TABLAS-------------------------*/
+ /* ICONO DE ELIMINACION */
+@media(max-width: 768px) {
+	.removed {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+	
+	.removed:hover {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+
+  .info {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+	
+	.info:hover {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+	
+	.edited {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+	
+	.edited:hover {
+		width: 100%;
+		max-width: 30px;
+		height: 15px;
+	}
+  .uparrow {
+    width: 100%;
+    max-width: 20px;
+    height: 15px;
+  }
+  
+  .uparrow:hover {
+    width: 100%;
+    max-width: 20px;
+    height: 15px;
+  }
+
+  .downarrow {
+    width: 100%;
+    max-width: 20px;
+    height: 15px;
+  }
+  
+  .downarrow:hover {
+    width: 100%;
+    max-width: 20px;
+    height: 15px;
+  }
+}
+
+
+.removed {
+    width: 100%;
+    max-width: 28px;
+    height: 27px;
+    margin: 0 auto;
+    display: inline-block;
+    margin-right: 20px;
+    background-image: url('../imgs/icons/icon-papelera.png');
+    background-size: contain;   
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+
+.removed:hover {
+  width: 100%;
+  max-width: 28px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-papelera-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+
+.info {
+  width: 100%;
+  max-width: 28px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-info.png');
+  background-size: contain;   
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.info:hover {
+width: 100%;
+max-width: 28px;
+height: 27px;
+margin: 0 auto;
+display: inline-block;
+margin-right: 20px;
+background-image: url('../imgs/icons/icon-info-hover.png');
+background-size: contain;
+background-repeat: no-repeat;
+background-position: 50% 50%;
+}
+
+.partner {
+    width: 100%;
+    max-width: 28px;
+    height: 27px;
+    margin: 0 auto;
+    display: inline-block;
+    margin-right: 20px;
+    background-image: url('../imgs/icons/icon-socios.png');
+    background-size: contain;   
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+
+.partner:hover {
+  width: 100%;
+  max-width: 28px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-socios-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+.edited {
+  width: 100%;
+  max-width: 28px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-edit.png');
+  background-size: contain;   
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.edited:hover {
+  width: 100%;
+  max-width: 28px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-edit-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+.uparrow {
+  width: 80%;
+  max-width: 20px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 30px;
+  background-image: url('../imgs/icons/flecha-arriba.png');
+  background-size: contain;   
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.uparrow:hover {
+  width: 80%;
+  max-width: 20px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 30px;
+  background-image: url('../imgs/icons/flecha-arriba-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.downarrow {
+  width: 80%;
+  max-width: 20px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 10px;
+  background-image: url('../imgs/icons/flecha-abajo.png');
+  background-size: contain;   
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.downarrow:hover {
+  width: 80%;
+  max-width: 20px;
+  height: 27px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 10px;
+  background-image: url('../imgs/icons/flecha-abajo-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+.printer {
+	width: 100%;
+	max-width: 39px;
+    height: 39px;
+    margin: 0 auto;
+    display: inline-block;
+    margin-right: 20px;
+    background-image: url('../imgs/icons/icon-imp.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+.printer:hover {
+  width: 100%;
+  max-width: 39px;
+  height: 39px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-imp-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+.pinpadfe {
+	width: 100%;
+	max-width: 41px;
+  height: 40px;;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-pin.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+.pinpadfe:hover {
+  width: 100%;
+	max-width: 41px;
+  height: 40px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/icon-pin-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+	background-position: 50% 50%;
+}
+
+.btn-otp {
+  width: 100%;
+  max-width: 140px;
+  height: 50px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/boton-haz-clic.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.btn-otp:hover {
+  width: 100%;
+  max-width: 140px;
+  height: 50px;
+  margin: 0 auto;
+  display: inline-block;
+  margin-right: 20px;
+  background-image: url('../imgs/icons/boton-haz-clic-hover.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+  .firmacdt {
+    float: right;
+    margin-right: 30px;
+    margin-bottom: 10px;
+    width: 130px;
+    -moz-box-shadow:inset 0px 1px 0px 0px #ffffff;
+    -webkit-box-shadow:inset 0px 1px 0px 0px #ffffff;
+    box-shadow:inset 0px 1px 0px 0px #ffffff;
+    background-color:#ffffff;
+    -moz-border-radius:2px;
+    -webkit-border-radius:2px;
+    border-radius:2px;
+    border:1px solid #ff0015;
+    display:inline-block;
+    cursor:pointer;
+    color:#ff0015 !important;
+    font: normal 12px/normal "Lato";
+    padding:8px 10px;
+    text-decoration:none;
+  }
+  .firmacdt:hover {
+    background-color:#ffffff;
+  }
+  .firmacdt:active {
+    position:relative;
+    top:1px;
+  }
+.fircdtdisabled{
+  color:#ccc !important;
+  border:1px solid #ccc;
+  cursor:default;
+    float: right;
+    margin-right: 30px;
+    margin-bottom: 10px;
+    width: 130px;
+    -moz-box-shadow:inset 0px 1px 0px 0px #ffffff;
+    -webkit-box-shadow:inset 0px 1px 0px 0px #ffffff;
+    box-shadow:inset 0px 1px 0px 0px #ffffff;
+    background-color:#ffffff;
+    -moz-border-radius:2px;
+    -webkit-border-radius:2px;
+    border-radius:2px;
+    border:1px solid #ccc;
+    display:inline-block;
+    cursor:pointer;
+    color:#ccc !important;
+    font: normal 12px/normal "Lato";
+    padding:8px 10px;
+    text-decoration:none;
+}
+
+ /* TABLA CUADRE */
+ /* MEDIDAS CELDAS SEGUROS */
+@media(min-width: 581px) {
+.tg-nm {
+ padding: 3px 70px !important; 
+}
+}
+
+.datagrid table { 
+border-collapse: collapse; 
+text-align: left; width: 100%; 
+ border: 1px solid #1A3853;
+} 
+.datagrid {
+font: normal 12px/150% Arial, Helvetica, sans-serif; background: #fff;
+ overflow: hidden;
+ -webkit-border-radius: 3px;
+ -moz-border-radius: 3px;
+ border-radius: 3px; }
+.datagrid table td, .datagrid table th {
+ padding: 3px 10px; }
+.datagrid table thead th {
+background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #1A3853), color-stop(1, #1A3853) );
+background:-moz-linear-gradient( center top, #1A3853 5%, #1A3853 100% );
+filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#1A3853', endColorstr='#1A3853');
+background-color:#1A3853; color:#FFFFFF; font-size: 16px; font-weight: normal; border-left: 1px solid #1A3853;
+ } 
+.datagrid table thead th:first-child { 
+border: none; 
+}
+.datagrid table tbody td { 
+color: #1A3853; 
+font-size: 12px;
+font-weight: normal; 
+}
+.datagrid table tbody .alt td { 
+background: #E2E2E2; 
+color: #1A3853; }
+
+.datagrid table tbody td:first-child { 
+border-left: none; 
+}
+
+.datagrid table tbody tr:last-child td { 
+border-bottom: none; 
+}
+.datagrid table tfoot td div { 
+border-top: 1px solid #1A3853;
+background: #1A3853;
+} 
+.datagrid table tfoot td { 
+padding: 0; 
+font-size: 12px 
+} 
+
+.datagrid table tfoot td div {
+	padding: 2px;
+}
+
+.datagrid table tfoot td ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: right;
+}
+
+.datagrid table tfoot li {
+	display: inline;
+}
+
+.datagrid table tfoot li a {
+	text-decoration: none !important;
+	display: inline-block;
+	padding: 2px 8px;
+	margin: 1px;
+	color: #FF0014 !important;
+	border: 1px solid #FF0014;
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	background: -webkit-gradient( linear, left top, left bottom, color-stop(0.05, #FFFFFF), color-stop(1, #FFFFFF));
+	background: -moz-linear-gradient( center top, #FFFFFF 5%, #FFFFFF 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFF', endColorstr='#FFFFFF');
+	background-color: #FFFFFF;
+}
+
+.datagrid table tfoot ul.active,
+.datagrid table tfoot ul a:hover {
+	text-decoration: none !important;
+	border-color: #FF0014;
+	color: #FFFFFF !important;
+	background: none;
+	background-color: #FF0014;
+}
+.datagrid table tfoot ul a:active
+{
+	text-decoration: none !important;
+	border-color: #A8E0FF;
+	color: #FFFFFF !important;
+	background: none;
+	background-color: #A8E0FF;
+}
+
+div.dhtmlx_window_active,
+div.dhx_modal_cover_dv {
+	position: fixed !important;
+}
+
+//BARRA DE PROGRESO
+
+    .blobs{
+      filter: url(#goo);
+      width: 300px;
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 70px;
+      transform-style: preserve-3d;
+    }
+    .blobs .blob-center {
+      transform-style: preserve-3d;
+      position: absolute;
+      background: #ff0014;
+      top: 50%;
+      left: 50%;
+      transform-origin: left top;
+      transform: scale(0.9) translate(-50%, -50%);
+      animation: blob-grow linear 3.4s infinite;
+      border-radius: 50%;
+      z-index: 1;
+      padding: 2px 0 0 4px;
+    }
+    .blob {
+      position: absolute;
+      background: #ff0014;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      animation: blobs ease-out 3.4s infinite;
+      transform: scale(0.9) translate(-50%, -50%);
+      transform-origin: center top;
+      opacity: 0;
+    }
+    .blob:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+    .blob:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+    .blob:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+    .blob:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+    .blob:nth-child(5) {
+      animation-delay: 1s;
+    }
+    @keyframes blobs {
+      0% {
+        opacity: 0;
+        transform: scale(0) translate(calc(-330px - 50%), -50%);
+      }
+      1% {
+        opacity: 1;
+      }
+      35%, 65% {
+        opacity: 1;
+        transform: scale(0.9) translate(-50%, -50%);
+      }
+      99% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0) translate(calc(330px - 50%), -50%);
+      }
+    }
+    @keyframes blob-grow {
+      0%, 39% {
+        transform: scale(0) translate(-50%, -50%);
+      }
+      40%, 42% {
+        transform: scale(1, 0.9) translate(-50%, -50%);
+      }
+      43%, 44% {
+        transform: scale(1.2, 1.1) translate(-50%, -50%);
+      }
+      45%, 46% {
+        transform: scale(1.3, 1.2) translate(-50%, -50%);
+      }
+      47%, 48% {
+        transform: scale(1.4, 1.3) translate(-50%, -50%);
+      }
+      52% {
+        transform: scale(1.5, 1.4) translate(-50%, -50%);
+      }
+      54% {
+        transform: scale(1.7, 1.6) translate(-50%, -50%);
+      }
+      58% {
+        transform: scale(1.8, 1.7) translate(-50%, -50%);
+      }
+      68%, 70% {
+        transform: scale(1.7, 1.5) translate(-50%, -50%);
+      }
+      78% {
+        transform: scale(1.6, 1.4) translate(-50%, -50%);
+      }
+      80%, 81% {
+        transform: scale(1.5, 1.4) translate(-50%, -50%);
+      }
+      82%, 83% {
+        transform: scale(1.4, 1.3) translate(-50%, -50%);
+      }
+      84%, 85% {
+        transform: scale(1.3, 1.2) translate(-50%, -50%);
+      }
+      86%, 87% {
+        transform: scale(1.2, 1.1) translate(-50%, -50%);
+      }
+      90%, 91% {
+        transform: scale(1, 0.9) translate(-50%, -50%);
+      }
+      92%, 100% {
+        transform: scale(0) translate(-50%, -50%);
+      }
+    }
+    svg {
+      display: none;
+    }
+
+.Radiobut { 
+ color: white !important; 
+} 
+

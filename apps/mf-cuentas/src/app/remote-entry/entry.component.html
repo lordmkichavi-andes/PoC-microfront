@@ -1,0 +1,61 @@
+<div class="cuentas-flow">
+  <h1>Apertura de cuenta — Productos de Ahorro</h1>
+
+  <so-stepper [steps]="pasos" [activeStep]="activeStep()"></so-stepper>
+
+  <form [formGroup]="form" class="cuentas-flow__form">
+    <ng-container [ngSwitch]="activeStep()">
+      <section *ngSwitchCase="0">
+        <label>Tipo de documento
+          <select formControlName="tipoDocumento">
+            <option value="CC">Cédula de ciudadanía</option>
+            <option value="CE">Cédula de extranjería</option>
+            <option value="NIT">NIT</option>
+          </select>
+        </label>
+        <label>Número de documento
+          <input type="text" formControlName="numeroDocumento" />
+        </label>
+      </section>
+
+      <section *ngSwitchCase="1">
+        <label>Producto
+          <select formControlName="producto">
+            <option value="Ahorros">Cuenta de ahorros</option>
+            <option value="CtaCte">Cuenta corriente</option>
+            <option value="CDT">CDT</option>
+          </select>
+        </label>
+        <label>Monto inicial
+          <input type="number" formControlName="monto" />
+        </label>
+      </section>
+
+      <section *ngSwitchCase="2">
+        <p>Simulación de carga de documentos (fuera de alcance de la PoC).</p>
+      </section>
+
+      <section *ngSwitchCase="3">
+        <p *ngIf="!radicado()">Revisa los datos y confirma la solicitud.</p>
+        <p *ngIf="radicado()" class="cuentas-flow__ok">Solicitud creada. Radicado: {{ radicado() }}</p>
+      </section>
+    </ng-container>
+  </form>
+
+  <div class="cuentas-flow__actions">
+    <so-button label="Anterior" variant="secondary" [disabled]="activeStep() === 0" (clicked)="anterior()"></so-button>
+    <so-button
+      *ngIf="activeStep() < pasos.length - 1"
+      label="Siguiente"
+      variant="primary"
+      (clicked)="siguiente()"
+    ></so-button>
+    <so-button
+      *ngIf="activeStep() === pasos.length - 1"
+      label="Confirmar solicitud"
+      variant="primary"
+      (clicked)="confirmar()"
+    ></so-button>
+    <so-button label="Simular error" variant="danger" (clicked)="simularError()"></so-button>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="gestion-table">
+  <h1>Gestión de Oficinas — Historial CDT</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Oficina</th>
+        <th>Documento</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Monto</th>
+        <th>Plazo (m)</th>
+        <th>Tasa</th>
+        <th>Apertura</th>
+        <th>Vencimiento</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fila of historial()">
+        <td>{{ fila.oficina }}</td>
+        <td>{{ fila.documento }}</td>
+        <td>{{ fila.cliente }}</td>
+        <td>{{ fila.producto }}</td>
+        <td>{{ fila.monto | number }}</td>
+        <td>{{ fila.plazoMeses }}</td>
+        <td>{{ fila.tasa }}%</td>
+        <td>{{ fila.fechaApertura }}</td>
+        <td>{{ fila.fechaVencimiento }}</td>
+        <td>{{ fila.estado }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
