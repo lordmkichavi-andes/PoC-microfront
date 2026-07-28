@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
 
 export interface SoUsuario {
   nombre: string;
@@ -14,11 +14,8 @@ export interface SoModulo {
   grupoRequerido: string;
 }
 
-/** Simula la tabla grupos→módulos que en producción vendrá de LDAP/servicio del banco. */
-export const MODULOS_DISPONIBLES: SoModulo[] = [
-  { id: 'cuentas', label: 'Productos de Ahorro', ruta: '/cuentas', grupoRequerido: 'ASESOR_CUENTAS' },
-  { id: 'gestion', label: 'Gestión de Oficinas', ruta: '/gestion', grupoRequerido: 'GESTION' },
-];
+/** Catálogo de módulos inyectado por el shell (orquestación). */
+export const SO_MODULOS = new InjectionToken<SoModulo[]>('SO_MODULOS');
 
 const USUARIO_MOCK: SoUsuario = {
   nombre: 'Asesor Demo',
@@ -29,13 +26,12 @@ const USUARIO_MOCK: SoUsuario = {
 @Injectable({ providedIn: 'root' })
 export class SessionStore {
   private readonly usuarioSignal = signal<SoUsuario>(USUARIO_MOCK);
+  private readonly modulos = inject(SO_MODULOS, { optional: true }) ?? [];
 
   readonly usuario = this.usuarioSignal.asReadonly();
 
   readonly modulosHabilitados = computed<SoModulo[]>(() =>
-    MODULOS_DISPONIBLES.filter((modulo) =>
-      this.usuarioSignal().grupos.includes(modulo.grupoRequerido)
-    )
+    this.modulos.filter((modulo) => this.usuarioSignal().grupos.includes(modulo.grupoRequerido))
   );
 
   tieneGrupo(grupo: string): boolean {

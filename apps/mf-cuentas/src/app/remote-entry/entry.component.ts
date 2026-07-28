@@ -2,7 +2,7 @@ import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SoButtonComponent, SoStepperComponent } from '@soluciones-oficina/ui';
 import { ChannelBus } from '@soluciones-oficina/core';
-import { CuentasMockService } from '@soluciones-oficina/data-access';
+import { CuentasMockService, SolicitudCuenta } from '../mocks/cuentas-mock.service';
 
 const PASOS = ['Datos cliente', 'Producto', 'Documentos', 'Confirmación'];
 
@@ -47,7 +47,7 @@ export class RemoteEntryComponent {
       this.form.markAllAsTouched();
       return;
     }
-    this.cuentasMock.crearSolicitud(this.form.getRawValue() as any).subscribe((res) => {
+    this.cuentasMock.crearSolicitud(this.form.getRawValue() as SolicitudCuenta).subscribe((res) => {
       if (res.codigo === '0') {
         this.radicado.set(res.data.radicado);
         ChannelBus.publish('so.cuentas.solicitudCreada', { radicado: res.data.radicado });

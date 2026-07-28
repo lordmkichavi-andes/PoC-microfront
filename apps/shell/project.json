@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "so",
   "sourceRoot": "apps/shell/src",
-  "tags": [],
+  "tags": ["type:app", "scope:shell"],
   "targets": {
     "build": {
       "executor": "@nx/angular:webpack-browser",

@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "so",
   "sourceRoot": "apps/mf-gestion/src",
-  "tags": [],
+  "tags": ["type:app", "scope:gestion"],
   "targets": {
     "build": {
       "executor": "@nx/angular:webpack-browser",

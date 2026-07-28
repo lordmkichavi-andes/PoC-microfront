@@ -7,7 +7,9 @@ import {
   codigoResponseInterceptor,
   environment,
 } from '@soluciones-oficina/data-access';
+import { SO_MODULOS } from '@soluciones-oficina/core';
 import { appRoutes } from './app.routes';
+import { MODULOS_DISPONIBLES } from './config/modulos';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,5 +18,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withXhr(), withInterceptors([codigoResponseInterceptor])),
     { provide: SO_API_BASE_URL, useValue: environment.apiBaseUrl },
     { provide: SO_APP_ID, useValue: 'shell' },
+    { provide: SO_MODULOS, useValue: MODULOS_DISPONIBLES },
   ],
 };
