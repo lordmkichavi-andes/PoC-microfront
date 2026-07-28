@@ -1,6 +1,6 @@
 # Soluciones Oficina — PoC Microfrontends
 
-PoC de una arquitectura de **microfrontends con Angular 18 y Module Federation**, orquestada en un monorepo **Nx**. Un shell (host) carga dinámicamente dos microfrontends remotos (`mf-cuentas` y `mf-gestion`), controla el acceso por grupos LDAP/AD y comparte librerías de dominio, datos y UI.
+PoC de una arquitectura de **microfrontends con Angular 22 y Native Federation**, orquestada en un monorepo **Nx**. Un shell (host) carga dinámicamente dos microfrontends remotos (`mf-cuentas` y `mf-gestion`), controla el acceso por grupos LDAP/AD y comparte librerías de dominio, datos y UI.
 
 ---
 
@@ -26,14 +26,15 @@ PoC de una arquitectura de **microfrontends con Angular 18 y Module Federation**
 
 | Herramienta | Versión | Rol |
 |---|---|---|
-| Angular | 22 | Framework de UI (standalone components + signals) |
+| Angular | 22 | Framework de UI (standalone components + signals + zoneless CD) |
 | Nx | 23.1 | Monorepo, orquestación de builds y caché |
-| Module Federation | `@nx/module-federation` 23.1 / `@module-federation/enhanced` 2.8 | Carga dinámica de microfrontends en runtime |
-| Webpack | vía `@nx/angular:webpack-browser` | Bundler con configuración custom por app |
+| `@angular-architects/native-federation` | 22.0.6 | Carga dinámica de microfrontends en runtime (browser-native, sin webpack) |
+| `es-module-shims` | — | Polyfill para `import()` dinámico y `importmap` en browsers que no lo soportan nativamente |
+| `@angular/build:application` | 22.0.8 | Builder esbuild/Vite de Angular para build y serve |
 | Jest | 30 | Pruebas unitarias |
 | ESLint 9 + Prettier | — | Linting y formato |
 | TypeScript | ~6.0 | Requisito de Angular 22 |
-| Node.js | 24 (imagen de build) | Runtime de tooling |
+| Node.js | ≥24 | Runtime de tooling |
 | Nginx | 1.27-alpine | Servidor estático en contenedores |
 | Podman / Docker Compose | — | Contenerización y orquestación local |
 
@@ -57,8 +58,8 @@ graph TB
         UI["@soluciones-oficina/ui<br/>so-button · so-modal-error · so-stepper · estilos"]
     end
 
-    Router -- "loadChildren → remoteEntry.mjs" --> Cuentas
-    Router -- "loadChildren → remoteEntry.mjs" --> Gestion
+    Router -- "loadRemoteModule → remoteEntry.json" --> Cuentas
+    Router -- "loadRemoteModule → remoteEntry.json" --> Gestion
     Shell --> Libs
     Cuentas --> Libs
     Gestion --> Libs
@@ -66,10 +67,11 @@ graph TB
 
 ### Cómo funciona
 
-- **`shell`** es la aplicación host. Renderiza el layout, el menú de módulos habilitados según los grupos del usuario, y define las rutas top-level. Cuando el usuario navega a `/cuentas` o `/gestion`, el shell descarga en runtime el `remoteEntry.mjs` del microfrontend correspondiente y monta sus rutas con `loadChildren`.
-- **`mf-cuentas`** y **`mf-gestion`** son remotos independientes: cada uno expone sus rutas vía Module Federation (`exposes: { './Routes': ... }`) y puede desarrollarse, construirse y desplegarse por separado.
+- **`shell`** es la aplicación host. Renderiza el layout, el menú de módulos habilitados según los grupos del usuario, y define las rutas top-level. Cuando el usuario navega a `/cuentas` o `/gestion`, el shell descarga en runtime el `remoteEntry.json` del microfrontend correspondiente mediante `loadRemoteModule` de `@angular-architects/native-federation` y monta sus rutas.
+- **`mf-cuentas`** y **`mf-gestion`** son remotos independientes: cada uno expone sus rutas vía Native Federation (`federation.config.js` → `exposes: { './Routes': ... }`) y puede desarrollarse, construirse y desplegarse por separado.
 - Las rutas remotas están tipadas en `tsconfig.base.json` (`mf-cuentas/Routes`, `mf-gestion/Routes`), por lo que el shell tiene autocompletado y type-checking sin acoplarse al build de los remotos.
-- En **desarrollo**, Nx resuelve los remotos automáticamente con el dev-server de Module Federation. En **producción**, `apps/shell/webpack.prod.config.ts` fija las URLs de los remotos (hoy: `http://localhost:4201` y `http://localhost:4202`, los puertos publicados por `compose.yaml`).
+- En **desarrollo**, Nx levanta cada proyecto con el executor `@angular-architects/native-federation:build`, que envuelve a `@angular/build:application` e inyecta `es-module-shims` como polyfill. Los remotos generan su `remoteEntry.json` localmente (puertos 4201 y 4202) y el shell los consume desde el `federation.manifest.json`.
+- En **producción**, el `Dockerfile` construye cada app con `npx nx build <app> --configuration=production`, y Nginx sirve los estáticos. El `federation.manifest.json` del shell apunta a las URLs de los remotos publicados.
 
 ## Estructura del repositorio
 
@@ -77,21 +79,20 @@ graph TB
 soluciones-oficina/
 ├── apps/
 │   ├── shell/                      # Host: layout, menú, rutas top-level, guards
-│   │   ├── module-federation.config.ts   # Declara los remotos: mf-cuentas, mf-gestion
-│   │   ├── webpack.config.ts             # Config MF para desarrollo
-│   │   ├── webpack.prod.config.ts        # URLs de remotos en producción
+│   │   ├── federation.config.js          # Config Native Federation del host (shared, sin exposes)
+│   │   ├── project.json                  # Define build-original, serve-original, build y serve (NF wrapper)
 │   │   └── src/app/
-│   │       ├── app.routes.ts             # Rutas + grupoGuard + SO_APP_ID por módulo
-│   │       ├── guards/grupo.guard.ts     # Guard de acceso por grupo LDAP/AD
+│   │       ├── app.routes.ts             # Rutas + grupoGuard + loadRemoteModule para cada remoto
 │   │       └── home/                     # Página de inicio (menú de módulos)
 │   ├── mf-cuentas/                 # Remoto: Productos de Ahorro
-│   │   ├── module-federation.config.ts   # exposes: './Routes'
+│   │   ├── federation.config.js          # Config NF: name, exposes './Routes', shared
 │   │   └── src/app/remote-entry/         # Componente y rutas expuestas
 │   └── mf-gestion/                 # Remoto: Gestión de Oficinas (misma estructura)
 ├── libs/
 │   ├── core/                       # Lógica transversal (bus, sesión, errores)
 │   ├── data-access/                # Acceso a datos (API, interceptores, mocks)
 │   └── ui/                         # Design system (componentes so-*, estilos, imágenes)
+├── .instructions.md                # Reglas para agentes AI (contexto, buenas prácticas, token directive)
 ├── podman/nginx.conf               # Config Nginx para los contenedores
 ├── Dockerfile                      # Build multi-stage parametrizado por APP
 ├── compose.yaml                    # Orquestación: shell + 2 remotos
@@ -249,8 +250,8 @@ Verificación post-despliegue:
 
 ```bash
 curl -I http://localhost:4200                     # shell responde 200
-curl -I http://localhost:4201/remoteEntry.mjs     # remoto expone su entry
-curl -I http://localhost:4202/remoteEntry.mjs
+curl -I http://localhost:4201/remoteEntry.json    # remoto expone su entry
+curl -I http://localhost:4202/remoteEntry.json
 ```
 
 Luego abrir http://localhost:4200 y navegar a los módulos "Productos de Ahorro" y "Gestión de Oficinas".
@@ -274,17 +275,16 @@ Publicar cada carpeta `dist/apps/<app>/` como sitio estático independiente y ga
 
 ### Cambiar las URLs de los remotos por ambiente
 
-Las URLs que el shell usa en producción están fijas en `apps/shell/webpack.prod.config.ts`:
+Las URLs que el shell usa para cargar los remotos están en `apps/shell/src/assets/federation.manifest.json`:
 
-```12:17:apps/shell/webpack.prod.config.ts
-    // Ports published by compose.yaml for each remote's Podman container.
-    remotes: [
-      ['mf-cuentas', 'http://localhost:4201'],
-      ['mf-gestion', 'http://localhost:4202'],
-    ],
+```json
+{
+  "mf-cuentas": "http://localhost:4201/remoteEntry.json",
+  "mf-gestion": "http://localhost:4202/remoteEntry.json"
+}
 ```
 
-Para desplegar en certificación/producción hay que apuntar esas entradas al dominio real de cada remoto (ej. `https://mf-cuentas.<dominio>`) y reconstruir el shell. Los remotos no necesitan reconstruirse cuando solo cambia su URL de publicación.
+Para desplegar en certificación/producción hay que apuntar esas entradas al dominio real de cada remoto (ej. `https://mf-cuentas.<dominio>/remoteEntry.json`) y reconstruir el shell. Los remotos no necesitan reconstruirse cuando solo cambia su URL de publicación.
 
 ### Inspección y rastreo de los contenedores
 
@@ -302,11 +302,11 @@ Deben aparecer los 3 en estado `Up`: `soluciones-oficina-shell-1` (4200), `soluc
 
 ```bash
 curl -I http://localhost:4200                    # shell → 200 OK
-curl -I http://localhost:4201/remoteEntry.mjs    # mf-cuentas → 200 + application/javascript
-curl -I http://localhost:4202/remoteEntry.mjs    # mf-gestion → 200 + application/javascript
+curl -I http://localhost:4201/remoteEntry.json    # mf-cuentas → 200
+curl -I http://localhost:4202/remoteEntry.json    # mf-gestion → 200
 ```
 
-Los `remoteEntry.mjs` son la prueba clave: es el archivo que el shell descarga de cada remoto, y debe llegar con `Content-Type: application/javascript`.
+Los `remoteEntry.json` son la prueba clave: es el archivo que el shell descarga de cada remoto con los metadatos de federation.
 
 **3. Ver los archivos que sirve cada contenedor**
 
@@ -327,9 +327,9 @@ podman compose logs -f
 podman logs -f soluciones-oficina-mf-cuentas-1
 ```
 
-Cada línea es formato de acceso Nginx: `"GET /remoteEntry.mjs" 200 201832` = método, ruta, código HTTP y bytes. Un `404`/`403` identifica de inmediato el remoto que falla.
+Cada línea es formato de acceso Nginx: `"GET /remoteEntry.json" 200 201832` = método, ruta, código HTTP y bytes.
 
-También se puede rastrear desde el navegador: F12 → pestaña **Network** en http://localhost:4200; la columna **Domain** muestra qué origen sirvió cada archivo (`:4200` shell, `:4201` mf-cuentas, `:4202` mf-gestion). Al entrar a un módulo se ve el lazy loading real: primero los chunks del shell y luego el `remoteEntry.mjs` y chunks del remoto correspondiente.
+También se puede rastrear desde el navegador: F12 → pestaña **Network** en http://localhost:4200; la columna **Domain** muestra qué origen sirvió cada archivo (`:4200` shell, `:4201` mf-cuentas, `:4202` mf-gestion). Al entrar a un módulo se ve el lazy loading real: primero los chunks del shell y luego el `remoteEntry.json` y chunks del remoto correspondiente.
 
 **5. Recursos y red**
 
@@ -392,7 +392,7 @@ Si un contenedor se queda corto, se escala horizontalmente con `podman compose u
 ```yaml
   mf-cuentas:
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost/remoteEntry.mjs"]
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/remoteEntry.json"]
       interval: 30s
       timeout: 3s
       retries: 3
@@ -433,33 +433,59 @@ podman stats --no-stream    # el LIMIT ahora muestra el tope del contenedor, no 
 ### Checklist de despliegue
 
 - [ ] `npx nx affected -t lint test build` en verde.
-- [ ] URLs de remotos en `webpack.prod.config.ts` apuntando al ambiente correcto.
+- [ ] URLs de remotos en `federation.manifest.json` apuntando al ambiente correcto.
 - [ ] `apiBaseUrl` del environment correcto en `libs/data-access/src/lib/environments/`.
-- [ ] Los tres `remoteEntry.mjs` accesibles desde el origen del shell (CORS + MIME type).
+- [ ] Los tres `remoteEntry.json` accesibles desde el origen del shell (CORS + MIME type).
 - [ ] Navegación verificada: home, `/cuentas`, `/gestion` y deep-links con recarga.
 
 ## Cómo agregar un nuevo microfrontend
 
-1. Generar el remoto conectado al shell:
+1. Generar el remoto con el schematic de native federation:
 
 ```bash
-npx nx g @nx/angular:remote apps/mf-nuevo --host=shell --standalone
+ng g @angular-architects/native-federation:init --project mf-nuevo --port 4203 --type remote
 ```
 
-2. Registrar la ruta en `apps/shell/src/app/app.routes.ts` con su guard y su `SO_APP_ID`:
+Esto configura automáticamente `federation.config.js`, `project.json` (crea `build-original`, `serve-original`, `build`, `serve`), y actualiza `main.ts` + `polyfills`.
+
+2. Ajustar `federation.config.js` para exponer rutas (el schematic deja `./Component` por defecto):
+
+```js
+exposes: {
+  './Routes': './apps/mf-nuevo/src/app/remote-entry/entry.routes.ts',
+},
+```
+
+3. Agregar el remoto al `federation.manifest.json` del shell:
+
+```json
+{
+  "mf-cuentas": "http://localhost:4201/remoteEntry.json",
+  "mf-gestion": "http://localhost:4202/remoteEntry.json",
+  "mf-nuevo": "http://localhost:4203/remoteEntry.json"
+}
+```
+
+4. Registrar la ruta en `apps/shell/src/app/app.routes.ts` con su guard, `SO_APP_ID` y `loadRemoteModule`:
 
 ```typescript
 {
   path: 'nuevo',
   canActivate: [grupoGuard('GRUPO_NUEVO')],
   providers: [{ provide: SO_APP_ID, useValue: 'nuevo' }],
-  loadChildren: () => import('mf-nuevo/Routes').then((m) => m.remoteRoutes),
+  loadChildren: () =>
+    loadRemoteModule('mf-nuevo', './Routes')
+      .then((m) => m.remoteRoutes)
+      .catch((err) => {
+        console.error('Unable to load remote routes for mf-nuevo', err);
+        return [];
+      }),
 },
 ```
 
-3. Agregar el módulo a `MODULOS_DISPONIBLES` en `libs/core/src/lib/session-store/session-store.ts` (id, label, ruta y grupo requerido) para que aparezca en el menú del shell.
-4. Agregar la URL del remoto en `apps/shell/webpack.prod.config.ts` y el servicio en `compose.yaml` (nuevo puerto host).
-5. Usar las libs compartidas (`core`, `data-access`, `ui`) en lugar de duplicar lógica, y comunicar eventos solo por `ChannelBus` con canales `so.nuevo.<evento>`.
+5. Agregar el módulo a `MODULOS_DISPONIBLES` en `libs/core/src/lib/session-store/session-store.ts` (id, label, ruta y grupo requerido) para que aparezca en el menú del shell.
+6. Agregar la URL del remoto en `apps/shell/src/assets/federation.manifest.json` y el servicio en `compose.yaml` (nuevo puerto host).
+7. Usar las libs compartidas (`core`, `data-access`, `ui`) en lugar de duplicar lógica, y comunicar eventos solo por `ChannelBus` con canales `so.nuevo.<evento>`.
 
 ## Convenciones del equipo
 
@@ -475,8 +501,10 @@ npx nx g @nx/angular:remote apps/mf-nuevo --host=shell --standalone
 | Síntoma | Causa probable | Solución |
 |---|---|---|
 | El build del contenedor muere con OOM / exit 137 | El build del shell dispara en paralelo el de los remotos y la VM de Podman (2 GiB) se queda sin memoria | Mantener `--parallel=1` en el `RUN npx nx build` del Dockerfile, o subir la memoria: `podman machine set --memory 4096` |
-| El shell carga pero `/cuentas` o `/gestion` fallan con error de módulo | El `remoteEntry.mjs` no es alcanzable, o el MIME type / CORS es incorrecto | Verificar `curl -I http://localhost:4201/remoteEntry.mjs`; revisar `podman/nginx.conf` y las URLs de `webpack.prod.config.ts` |
+| El shell carga pero `/cuentas` o `/gestion` fallan con `NFError` / `importShim is not defined` | `es-module-shims` no está en los polyfills, o `remoteEntry.json` no es alcanzable | Verificar que `build-original.options.polyfills` incluya `"es-module-shims"`; verificar `curl -I http://localhost:4201/remoteEntry.json` |
 | 404 al recargar una ruta interna en el contenedor | Falta el fallback SPA | Confirmar `try_files $uri $uri/ /index.html` en la config de Nginx |
 | Un módulo no aparece en el menú | El usuario no tiene el grupo requerido | Revisar `MODULOS_DISPONIBLES` y los grupos del usuario en `SessionStore` (o usar `loginMock`) |
 | Cambios que no se reflejan en builds locales | Caché de Nx | `npx nx reset` y reconstruir |
 | Errores raros de dependencias | `node_modules` desincronizado con el lockfile | Borrar `node_modules` y ejecutar `npm ci` |
+| Pantalla en blanco al cargar shell | Ejecutor del build no usa native federation | El `build` target debe usar `@angular-architects/native-federation:build`, no `@nx/angular:application` |
+| `Configuration 'development' for target 'serve' is not set` | El `serve` federation no debe tener `defaultConfiguration` ni `configurations` | El `serve` target con NF usa `options.target: "<proyecto>:serve-original:development"` directo |

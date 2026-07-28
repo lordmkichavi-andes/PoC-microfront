@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "devDependencies": {
+    "@angular-architects/native-federation": "^22.0.6",
     "@angular-devkit/build-angular": "22.0.8",
     "@angular-devkit/core": "22.0.8",
     "@angular-devkit/schematics": "22.0.8",
@@ -38,6 +39,7 @@
     "jest": "30.3.0",
     "jest-environment-jsdom": "30.0.5",
     "jest-preset-angular": "17.0.0",
+    "jest-util": "30.0.5",
     "nx": "23.1.0",
     "prettier": "^3.0.0",
     "ts-jest": "^29.1.0",
@@ -45,10 +47,9 @@
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.33.1",
-    "webpack-cli": "^7.0.0",
-    "webpack-dev-server": "5.2.6",
     "webpack": "5.109.0",
-    "jest-util": "30.0.5"
+    "webpack-cli": "^7.0.0",
+    "webpack-dev-server": "5.2.6"
   },
   "dependencies": {
     "@angular/common": "22.0.8",
@@ -58,8 +59,8 @@
     "@angular/platform-browser": "22.0.8",
     "@angular/platform-browser-dynamic": "22.0.8",
     "@angular/router": "22.0.8",
+    "@nx/angular": "23.1.0",
     "rxjs": "~7.8.0",
-    "zone.js": "0.16.2",
-    "@nx/angular": "23.1.0"
+    "zone.js": "0.16.2"
   }
 }

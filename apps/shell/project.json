@@ -6,20 +6,25 @@
   "sourceRoot": "apps/shell/src",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:webpack-browser",
+    "build-original": {
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/shell",
         "index": "apps/shell/src/index.html",
-        "main": "apps/shell/src/main.ts",
-        "polyfills": ["zone.js"],
+        "browser": "apps/shell/src/main.ts",
+        "polyfills": ["es-module-shims"],
         "tsConfig": "apps/shell/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
             "input": "apps/shell/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/shell/src/assets",
+            "output": "assets"
           },
           {
             "glob": "**/*",
@@ -32,10 +37,7 @@
           "libs/ui/src/styles/estilosV2.css",
           "apps/shell/src/styles.css"
         ],
-        "scripts": [],
-        "customWebpackConfig": {
-          "path": "apps/shell/webpack.config.ts"
-        }
+        "scripts": []
       },
       "configurations": {
         "production": {
@@ -51,36 +53,59 @@
               "maximumError": "4kb"
             }
           ],
-          "outputHashing": "all",
-          "customWebpackConfig": {
-            "path": "apps/shell/webpack.prod.config.ts"
-          }
+          "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
         }
       }
     },
-    "serve": {
-      "executor": "@nx/angular:module-federation-dev-server",
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
       "options": {
         "port": 4200,
-        "publicHost": "http://localhost:4200"
+        "buildTarget": "shell:build-original"
       },
       "configurations": {
         "production": {
-          "buildTarget": "shell:build:production"
+          "buildTarget": "shell:build-original:production"
         },
         "development": {
-          "buildTarget": "shell:build:development"
+          "buildTarget": "shell:build-original:development"
         }
+      }
+    },
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cacheExternalArtifacts": true
+      },
+      "configurations": {
+        "production": {
+          "target": "shell:build-original:production"
+        },
+        "development": {
+          "target": "shell:build-original:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "continuous": true,
+      "options": {
+        "target": "shell:serve-original:development",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
       }
     },
     "extract-i18n": {
