@@ -107,7 +107,7 @@ soluciones-oficina/
 | Módulo | Descripción |
 |---|---|
 | `ChannelBus` | Bus de eventos shell ↔ microfrontends basado en `CustomEvent` sobre `window`. Es la **única** vía de comunicación cruzada permitida (prohibido `window.parent` o globales). Valida que todo canal siga el patrón `so.<mf>.<evento>` y soporta suscripción con comodines (`so.cuentas.*`, `so.*.error`). |
-| `SessionStore` | Estado de sesión con signals: usuario, grupos y módulos habilitados (`modulosHabilitados`). Hoy usa un usuario mock; en producción se alimentará de LDAP/servicio del banco. |
+| `SessionStore` | Estado de sesión con signals: usuario y grupos. El catálogo de módulos del menú lo inyecta el shell vía `SO_MODULOS` (orquestación, no shared kernel). |
 | `SessionTimer` | Cuenta regresiva de sesión (duración real del banco: 1h17m, configurable para demo). Expone signals `remainingMs`, `expiringSoon` (≤5 min) y `expired`. |
 | `ErrorModalStore` | Estado compartido para el modal de error global. |
 
@@ -119,7 +119,7 @@ soluciones-oficina/
 | `SO_APP_ID` | Token que identifica al microfrontend actual (`cuentas`, `gestion`, `shell`); el shell lo provee por ruta. |
 | `codigo-response.interceptor` | Interceptor que evalúa el campo `codigo` de las respuestas (`0` = OK, `99` = error). |
 | `environments/` | `environment.ts` (local, `apiBaseUrl: http://localhost:3000/api`) y `environment.cert.ts` (certificación). |
-| `mocks/` | Servicios mock de cuentas y gestión para trabajar sin backend. |
+| `mocks/` | Eliminados de esta lib: los mocks de dominio viven en cada microfrontend (`apps/mf-*/src/app/mocks/`). |
 
 ### `@soluciones-oficina/ui` (`libs/ui`)
 
@@ -129,7 +129,7 @@ Design system compartido: componentes `so-button`, `so-modal-error`, `so-stepper
 
 El acceso a cada módulo se controla con grupos LDAP/AD:
 
-- `MODULOS_DISPONIBLES` (en `SessionStore`) mapea módulo → grupo requerido: `cuentas` requiere `ASESOR_CUENTAS` y `gestion` requiere `GESTION`.
+- El catálogo `MODULOS_DISPONIBLES` vive en `apps/shell/src/app/config/modulos.ts` y se inyecta al `SessionStore` con el token `SO_MODULOS`. Cada módulo declara su grupo requerido: `cuentas` → `ASESOR_CUENTAS`, `gestion` → `GESTION`.
 - El menú del shell solo muestra los módulos cuyos grupos posee el usuario (`modulosHabilitados`).
 - Las rutas están protegidas con `grupoGuard('<GRUPO>')`: si el usuario no tiene el grupo, se le redirige a `/`.
 - Para simular perfiles en la demo existe `SessionStore.loginMock(grupos)`.
@@ -483,15 +483,17 @@ exposes: {
 },
 ```
 
-5. Agregar el módulo a `MODULOS_DISPONIBLES` en `libs/core/src/lib/session-store/session-store.ts` (id, label, ruta y grupo requerido) para que aparezca en el menú del shell.
+5. Agregar el módulo a `MODULOS_DISPONIBLES` en `apps/shell/src/app/config/modulos.ts` (id, label, ruta y grupo requerido) para que aparezca en el menú del shell.
 6. Agregar la URL del remoto en `apps/shell/src/assets/federation.manifest.json` y el servicio en `compose.yaml` (nuevo puerto host).
-7. Usar las libs compartidas (`core`, `data-access`, `ui`) en lugar de duplicar lógica, y comunicar eventos solo por `ChannelBus` con canales `so.nuevo.<evento>`.
+7. Usar las libs compartidas (`core`, `data-access`, `ui`) solo para concerns transversales; la lógica/mocks de dominio van dentro del microfrontend (`apps/mf-nuevo/...`). Comunicar eventos solo por `ChannelBus` con canales `so.nuevo.<evento>`.
+8. Etiquetar el nuevo proyecto con tags Nx (`type:app`, `scope:<nombre>`) para que `@nx/enforce-module-boundaries` impida acoplarlo a otro MF.
 
 ## Convenciones del equipo
 
 - **Prefijo de componentes:** `so` (definido en los `project.json`).
 - **Canales del bus:** siempre `so.<mf>.<evento>`; suscripciones con comodín permitidas (`so.*.error`).
-- **Imports entre proyectos:** solo vía los alias `@soluciones-oficina/*`; nunca rutas relativas entre apps/libs.
+- **Imports entre proyectos:** solo vía los alias `@soluciones-oficina/*`; nunca rutas relativas entre apps/libs. Respetar tags Nx (`scope:*`, `type:*`): un microfrontend no importa a otro.
+- **Dominio vs transversal:** mocks y lógica de un solo MF viven en `apps/mf-*`; en `libs/` solo shared kernel (bus, sesión, API, UI).
 - **Contrato de API:** toda respuesta sigue `SoApiResponse<T>` (`codigo` `'0'` = éxito, `'99'` = error), evaluada por el interceptor de `data-access`.
 - **Formato:** Prettier (config en `.prettierrc`) + ESLint 9 flat config. Ejecutar `npx nx run-many -t lint` antes de abrir PR.
 - **Tests:** Jest por proyecto (`npx nx test <proyecto>`); los targets tienen `passWithNoTests`, pero todo código nuevo de libs debería llevar spec.
@@ -503,7 +505,7 @@ exposes: {
 | El build del contenedor muere con OOM / exit 137 | El build del shell dispara en paralelo el de los remotos y la VM de Podman (2 GiB) se queda sin memoria | Mantener `--parallel=1` en el `RUN npx nx build` del Dockerfile, o subir la memoria: `podman machine set --memory 4096` |
 | El shell carga pero `/cuentas` o `/gestion` fallan con `NFError` / `importShim is not defined` | `es-module-shims` no está en los polyfills, o `remoteEntry.json` no es alcanzable | Verificar que `build-original.options.polyfills` incluya `"es-module-shims"`; verificar `curl -I http://localhost:4201/remoteEntry.json` |
 | 404 al recargar una ruta interna en el contenedor | Falta el fallback SPA | Confirmar `try_files $uri $uri/ /index.html` en la config de Nginx |
-| Un módulo no aparece en el menú | El usuario no tiene el grupo requerido | Revisar `MODULOS_DISPONIBLES` y los grupos del usuario en `SessionStore` (o usar `loginMock`) |
+| Un módulo no aparece en el menú | El usuario no tiene el grupo requerido | Revisar `MODULOS_DISPONIBLES` en `apps/shell/src/app/config/modulos.ts` y los grupos del usuario en `SessionStore` (o usar `loginMock`) |
 | Cambios que no se reflejan en builds locales | Caché de Nx | `npx nx reset` y reconstruir |
 | Errores raros de dependencias | `node_modules` desincronizado con el lockfile | Borrar `node_modules` y ejecutar `npm ci` |
 | Pantalla en blanco al cargar shell | Ejecutor del build no usa native federation | El `build` target debe usar `@angular-architects/native-federation:build`, no `@nx/angular:application` |

@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "so",
   "sourceRoot": "apps/mf-cuentas/src",
-  "tags": [],
+  "tags": ["type:app", "scope:cuentas"],
   "targets": {
     "build-original": {
       "executor": "@angular/build:application",

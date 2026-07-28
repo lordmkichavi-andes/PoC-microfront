@@ -1,6 +1,6 @@
 import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GestionMockService, HistorialCdt } from '@soluciones-oficina/data-access';
+import { GestionMockService, HistorialCdt } from '../mocks/gestion-mock.service';
 
 /** Informe de Oficinas: historial CDT (Gestión). */
 @Component({

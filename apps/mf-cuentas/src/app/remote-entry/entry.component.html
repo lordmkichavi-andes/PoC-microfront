@@ -7,42 +7,50 @@
       @case (0) {
         <section class="space-y-5">
           <div>
-            <label class="block text-sm font-semibold text-text/70 mb-1.5">Tipo de documento</label>
-            <select formControlName="tipoDocumento"
-              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
-                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
-              <option value="CC">Cédula de ciudadanía</option>
-              <option value="CE">Cédula de extranjería</option>
-              <option value="NIT">NIT</option>
-            </select>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">
+              Tipo de documento
+              <select formControlName="tipoDocumento"
+                class="mt-1.5 w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                       focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
+                <option value="CC">Cédula de ciudadanía</option>
+                <option value="CE">Cédula de extranjería</option>
+                <option value="NIT">NIT</option>
+              </select>
+            </label>
           </div>
           <div>
-            <label class="block text-sm font-semibold text-text/70 mb-1.5">Número de documento</label>
-            <input type="text" formControlName="numeroDocumento"
-              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
-                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
-                     placeholder:text-gray-dark" />
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">
+              Número de documento
+              <input type="text" formControlName="numeroDocumento"
+                class="mt-1.5 w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                       focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
+                       placeholder:text-gray-dark" />
+            </label>
           </div>
         </section>
       }
       @case (1) {
         <section class="space-y-5">
           <div>
-            <label class="block text-sm font-semibold text-text/70 mb-1.5">Producto</label>
-            <select formControlName="producto"
-              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
-                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
-              <option value="Ahorros">Cuenta de ahorros</option>
-              <option value="CtaCte">Cuenta corriente</option>
-              <option value="CDT">CDT</option>
-            </select>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">
+              Producto
+              <select formControlName="producto"
+                class="mt-1.5 w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                       focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
+                <option value="Ahorros">Cuenta de ahorros</option>
+                <option value="CtaCte">Cuenta corriente</option>
+                <option value="CDT">CDT</option>
+              </select>
+            </label>
           </div>
           <div>
-            <label class="block text-sm font-semibold text-text/70 mb-1.5">Monto inicial</label>
-            <input type="number" formControlName="monto"
-              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
-                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
-                     placeholder:text-gray-dark" />
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">
+              Monto inicial
+              <input type="number" formControlName="monto"
+                class="mt-1.5 w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                       focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
+                       placeholder:text-gray-dark" />
+            </label>
           </div>
         </section>
       }
