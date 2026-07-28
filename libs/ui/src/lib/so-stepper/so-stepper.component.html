@@ -1,8 +1,28 @@
-<ol class="so-stepper">
+<ol class="flex list-none m-0 p-0 font-sans">
   @for (step of steps; track step; let i = $index) {
-    <li class="so-stepper__item" [class]="'so-stepper__item--' + stepState(i)">
-      <span class="so-stepper__index">{{ i + 1 }}</span>
-      <span class="so-stepper__label">{{ step }}</span>
+    <li class="flex items-center gap-1 flex-1 relative"
+        [class.text-gray-dark]="stepState(i) === 'pending'"
+        [class.text-primary]="stepState(i) === 'active'"
+        [class.text-secondary]="stepState(i) === 'done'">
+
+      <span class="flex items-center justify-center w-7 h-7 rounded-full border-2 font-bold shrink-0
+                   transition-all duration-200"
+            [class.border-gray]="stepState(i) === 'pending'"
+            [class.border-primary]="stepState(i) === 'active'"
+            [class.bg-primary]="stepState(i) === 'active'"
+            [class.text-white]="stepState(i) === 'active'"
+            [class.border-secondary]="stepState(i) === 'done'"
+            [class.bg-accent]="stepState(i) === 'done'">
+        @if (stepState(i) === 'done') { ✓ } @else { {{ i + 1 }} }
+      </span>
+
+      <span class="text-sm whitespace-nowrap">{{ step }}</span>
+
+      @if (!$last) {
+        <span class="flex-1 h-0.5 mx-2"
+              [class.bg-gray]="stepState(i) !== 'done'"
+              [class.bg-secondary]="stepState(i) === 'done'"></span>
+      }
     </li>
   }
 </ol>

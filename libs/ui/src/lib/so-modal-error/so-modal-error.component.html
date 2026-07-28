@@ -1,13 +1,15 @@
 @if (open) {
-  <div class="so-modal-error__backdrop">
-    <div class="so-modal-error__panel" role="alertdialog" aria-modal="true">
-      <div class="so-modal-error__header">
-        <span class="so-modal-error__title">Ha ocurrido un error</span>
-        <button class="so-modal-error__close" type="button" (click)="onClose()" aria-label="Cerrar">✕</button>
+  <div class="bg-blue-100 fixed inset-0 bg-text/55 flex items-center justify-center z-[1000]">
+    <div class="bg-white border-t-4 border-t-error rounded-lg shadow-card w-[min(420px,90vw)] font-sans"
+         role="alertdialog" aria-modal="true">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-light">
+        <span class="text-error text-xl font-bold">Ha ocurrido un error</span>
+        <button class="bg-none border-none cursor-pointer text-base text-text hover:text-error transition-colors"
+                type="button" (click)="onClose()" aria-label="Cerrar">✕</button>
       </div>
-      <div class="so-modal-error__body">
-        <p class="so-modal-error__mensaje">{{ mensaje }}</p>
-        <p class="so-modal-error__meta">Código: {{ codigo }} · Origen: {{ origen }}</p>
+      <div class="p-6 text-text">
+        <p class="text-lg mb-2">{{ mensaje }}</p>
+        <p class="text-sm text-gray-dark">Código error 13122: {{ codigo }} · Origen: {{ origen }}</p>
       </div>
     </div>
   </div>

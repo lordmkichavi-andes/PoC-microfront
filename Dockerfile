@@ -19,6 +19,9 @@ ARG APP
 ENV APP=${APP}
 
 COPY podman/nginx.conf /etc/nginx/conf.d/default.conf
+COPY podman/entrypoint.sh /docker-entrypoint.d/40-federation-manifest.sh
 COPY --from=builder /workspace/dist/apps/${APP} /usr/share/nginx/html
+
+RUN chmod +x /docker-entrypoint.d/40-federation-manifest.sh
 
 EXPOSE 80

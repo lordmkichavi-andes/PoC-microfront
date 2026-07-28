@@ -1,56 +1,72 @@
-<div class="cuentas-flow">
-  <h1>Apertura de cuenta — Productos de Ahorro</h1>
+<div class="max-w-3xl mx-auto bg-white rounded-lg shadow-card p-8">
+  <h1 class="text-xl font-bold text-primary mb-6">Apertura de cuenta — Productos de Ahorro 2.0 </h1>
+  <so-stepper [steps]="pasos" [activeStep]="activeStep()" class="mb-8"></so-stepper>
 
-  <so-stepper [steps]="pasos" [activeStep]="activeStep()"></so-stepper>
-
-  <form [formGroup]="form" class="cuentas-flow__form">
+  <form [formGroup]="form">
     @switch (activeStep()) {
       @case (0) {
-        <section>
-          <label>Tipo de documento
-            <select formControlName="tipoDocumento">
+        <section class="space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">Tipo de documento</label>
+            <select formControlName="tipoDocumento"
+              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
               <option value="CC">Cédula de ciudadanía</option>
               <option value="CE">Cédula de extranjería</option>
               <option value="NIT">NIT</option>
             </select>
-          </label>
-          <label>Número de documento
-            <input type="text" formControlName="numeroDocumento" />
-          </label>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">Número de documento</label>
+            <input type="text" formControlName="numeroDocumento"
+              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
+                     placeholder:text-gray-dark" />
+          </div>
         </section>
       }
       @case (1) {
-        <section>
-          <label>Producto
-            <select formControlName="producto">
+        <section class="space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">Producto</label>
+            <select formControlName="producto"
+              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow">
               <option value="Ahorros">Cuenta de ahorros</option>
               <option value="CtaCte">Cuenta corriente</option>
               <option value="CDT">CDT</option>
             </select>
-          </label>
-          <label>Monto inicial
-            <input type="number" formControlName="monto" />
-          </label>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-text/70 mb-1.5">Monto inicial</label>
+            <input type="number" formControlName="monto"
+              class="w-full px-3 py-2.5 border border-secondary/30 rounded-sm font-sans text-text bg-white
+                     focus:outline-none focus:ring-2 focus:ring-accent focus:border-secondary transition-shadow
+                     placeholder:text-gray-dark" />
+          </div>
         </section>
       }
       @case (2) {
-        <section>
-          <p>Simulación de carga de documentos (fuera de alcance de la PoC).</p>
+        <section class="bg-gray-light/50 rounded-md p-6 text-center text-text/60 italic">
+          Simulación de carga de documentos (fuera de alcance de la PoC).
         </section>
       }
       @case (3) {
-        <section>
+        <section class="text-center py-8">
           @if (radicado(); as rad) {
-            <p class="cuentas-flow__ok">Solicitud creada. Radicado: {{ rad }}</p>
+            <div class="inline-flex items-center gap-2 px-6 py-4 bg-success/10 text-success font-bold rounded-md">
+              <span class="text-2xl">✓</span>
+              Solicitud creada. Radicado: {{ rad }}
+            </div>
           } @else {
-            <p>Revisa los datos y confirma la solicitud.</p>
+            <p class="text-text/70 text-lg">Revisa los datos y confirma la solicitud.</p>
           }
         </section>
       }
     }
   </form>
 
-  <div class="cuentas-flow__actions">
+  <div class="flex gap-3 mt-8 pt-6 border-t border-gray-light">
     <so-button label="Anterior" variant="secondary" [disabled]="activeStep() === 0" (clicked)="anterior()"></so-button>
     @if (activeStep() < pasos.length - 1) {
       <so-button label="Siguiente" variant="primary" (clicked)="siguiente()"></so-button>

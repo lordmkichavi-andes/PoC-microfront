@@ -1,0 +1,52 @@
+/* ─── Design tokens → Tailwind v4 theme ───
+ * Migrados de _tokens.css para generar utility classes
+ * (bg-primary, text-accent, p-lg, rounded-md, etc.)
+ */
+@theme {
+  /* Color — marca */
+  --color-primary: #1a3856;
+  --color-primary-alt: #1a3853;
+  --color-secondary: #234d70;
+  --color-text: #122738;
+  --color-accent: #a8e0ff;
+
+  /* Color — estado */
+  --color-error: #ff0014;
+  --color-error-alt: #ff3b30;
+  --color-success: #4dd865;
+  --color-info: #007aff;
+  --color-info-alt: #2196f3;
+
+  /* Color — neutros */
+  --color-white: #ffffff;
+  --color-gray-light: #e2e2e2;
+  --color-gray: #cccccc;
+  --color-gray-dark: #b3b3b3;
+
+  /* Tipografía */
+  --font-family-sans: 'Lato', Arial, sans-serif;
+  --font-family-bold: 'Lato-Bold', Arial, sans-serif;
+
+  /* Espaciado */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Radios */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Sombra */
+  --shadow-card: 0 2px 8px rgba(18, 39, 56, 0.15);
+}
+
+/* Capa base: reset mínimo propio */
+@layer base {
+  body {
+    font-family: var(--font-family-sans);
+    color: var(--color-text);
+  }
+}

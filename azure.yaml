@@ -1,0 +1,23 @@
+name: soluciones-oficina
+metadata:
+  template: azd-init
+
+services:
+  shell:
+    project: .
+    language: js
+    host: containerapp
+    docker:
+      path: ./apps/shell/Dockerfile
+  mf-cuentas:
+    project: .
+    language: js
+    host: containerapp
+    docker:
+      path: ./apps/mf-cuentas/Dockerfile
+  mf-gestion:
+    project: .
+    language: js
+    host: containerapp
+    docker:
+      path: ./apps/mf-gestion/Dockerfile

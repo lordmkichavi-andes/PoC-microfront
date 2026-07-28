@@ -1,0 +1,11 @@
+{
+  "name": "mcp-wsl-podman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP server to manage Podman deployments via WSL",
+  "type": "module",
+  "main": "server.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.0"
+  }
+}

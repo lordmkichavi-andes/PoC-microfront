@@ -1,19 +1,30 @@
-<header class="so-header">
-  <img src="assets/imgs/LogoV2.png" alt="AV Villas" class="so-header__logo" />
-  <span class="so-header__title">Soluciones de Oficina</span>
+<header class="flex items-center gap-4 px-6 py-2 bg-primary text-white shadow-md">
+  <img src="assets/imgs/LogoV2.png" alt="AV Villas" class="h-8 w-auto" />
+  <span class="font-bold text-lg tracking-wide">Soluciones de Oficina</span>
 </header>
 
-<div class="so-layout">
-  <nav class="so-sidebar">
-    <a routerLink="/" routerLinkActive="so-sidebar__link--active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+<div class="flex min-h-[calc(100vh-56px)] bg-red">
+  <nav class="w-56 bg-white border-r border-gray-light flex flex-col py-4 shadow-sm">
+    <a
+      routerLink="/"
+      routerLinkActive="!bg-accent !text-primary font-bold"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="px-6 py-2 text-text no-underline transition-colors hover:bg-accent/50"
+    >
+      Inicio
+    </a>
     @for (modulo of session.modulosHabilitados(); track modulo.id) {
-      <a [routerLink]="modulo.ruta" routerLinkActive="so-sidebar__link--active">
+      <a
+        [routerLink]="modulo.ruta"
+        routerLinkActive="!bg-accent !text-primary font-bold"
+        class="px-6 py-2 text-text no-underline transition-colors hover:bg-accent/50"
+      >
         {{ modulo.label }}
       </a>
     }
   </nav>
 
-  <main class="so-content">
+  <main class="flex-1 bg-gray-50 p-6">
     <router-outlet></router-outlet>
   </main>
 </div>
