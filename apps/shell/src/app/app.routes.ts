@@ -3,6 +3,7 @@ import { loadRemoteModule } from '@angular-architects/native-federation';
 import { SO_APP_ID } from '@soluciones-oficina/data-access';
 import { HomeComponent } from './home/home.component';
 import { grupoGuard } from './guards/grupo.guard';
+import { LegadoHostComponent } from './legado/legado-host.component';
 
 export const appRoutes: Route[] = [
   { path: '', component: HomeComponent },
@@ -29,5 +30,11 @@ export const appRoutes: Route[] = [
           console.error('Unable to load remote routes for mf-gestion', err);
           return [];
         }),
+  },
+  {
+    path: 'legado',
+    canActivate: [grupoGuard('ASESOR_CUENTAS')],
+    providers: [{ provide: SO_APP_ID, useValue: 'legado' }],
+    component: LegadoHostComponent,
   },
 ];

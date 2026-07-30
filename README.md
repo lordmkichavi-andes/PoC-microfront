@@ -182,6 +182,21 @@ npx nx serve shell
 | shell | http://localhost:4200 | Host |
 | mf-cuentas | http://localhost:4201 | Remoto — Productos de Ahorro |
 | mf-gestion | http://localhost:4202 | Remoto — Gestión de Oficinas |
+| legado-angular | http://localhost:4203 | App Angular 12 independiente (iframe, no Federation) |
+
+### PoC app legada (Angular 12 + iframe)
+
+`legado-angular/` es un proyecto **aparte** del monorepo Nx (Angular 12, `NgModule`, Node 16).
+No entra en Compose ni en Native Federation: el shell la embebe en `/legado` con iframe y `postMessage`.
+
+```bash
+cd legado-angular
+nvm use 16
+npm install
+npm start   # http://localhost:4203
+```
+
+Con el shell en marcha, abre http://localhost:4200/legado.
 
 También se puede servir un remoto de forma aislada para desarrollarlo sin el shell:
 

@@ -1,0 +1,30 @@
+{
+  "name": "legado-angular",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PoC: app Angular 12 independiente (NgModules), embebida en el shell vía iframe",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --port 4203 --host 0.0.0.0 --disable-host-check",
+    "build": "ng build --configuration production"
+  },
+  "dependencies": {
+    "@angular/animations": "~12.2.0",
+    "@angular/common": "~12.2.0",
+    "@angular/compiler": "~12.2.0",
+    "@angular/core": "~12.2.0",
+    "@angular/forms": "~12.2.0",
+    "@angular/platform-browser": "~12.2.0",
+    "@angular/platform-browser-dynamic": "~12.2.0",
+    "rxjs": "~6.6.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.11.4"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "~12.2.18",
+    "@angular/cli": "~12.2.18",
+    "@angular/compiler-cli": "~12.2.0",
+    "@types/node": "^12.11.1",
+    "typescript": "~4.3.5"
+  }
+}

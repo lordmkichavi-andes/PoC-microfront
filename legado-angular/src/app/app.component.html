@@ -1,0 +1,37 @@
+<div class="app">
+  <header class="app__header">
+    <span class="app__badge">ANGULAR {{ angularVersion }} · LEGADO</span>
+    <h1>Consulta de clientes</h1>
+    <p class="app__meta">
+      Aplicación <strong>independiente</strong> (proyecto Angular 12 con
+      <code>NgModule</code>, sin Native Federation). Corre en
+      <code>:4203</code> y el shell la embebe con <strong>iframe</strong>.
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>Buscar cliente</h2>
+    <label>
+      Documento
+      <input type="text" name="documento" [(ngModel)]="documento" />
+    </label>
+    <label>
+      Nombre (demo)
+      <input type="text" name="nombre" [(ngModel)]="nombre" />
+    </label>
+    <div class="actions">
+      <button type="button" (click)="consultar()">Consultar</button>
+      <button type="button" class="secondary" (click)="pingAlShell()">
+        Notificar al shell (postMessage)
+      </button>
+    </div>
+    <pre class="resultado">{{ resultado }}</pre>
+  </section>
+
+  <section class="card card--log">
+    <h2>Mensajes recibidos del shell</h2>
+    <ul>
+      <li *ngFor="let item of log">{{ item }}</li>
+    </ul>
+  </section>
+</div>
