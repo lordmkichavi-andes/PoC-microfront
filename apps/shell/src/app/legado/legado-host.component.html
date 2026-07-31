@@ -1,24 +1,45 @@
 <div class="legado-host">
   <div class="legado-host__bar">
     <div>
-      <h1 class="legado-host__title">Integración Angular 12 (iframe)</h1>
+      <h1 class="legado-host__title">Integración Angular 6 + CLI 6.2 (iframe + cookies)</h1>
       <p class="legado-host__hint">
-        App independiente (<code>legado-angular</code>) en
+        App independiente (<code>legado-angular</code>: Angular 6.1.10, CLI 6.2.9, Node 12.20) en
         <a [href]="legadoUrl" target="_blank" rel="noopener">{{ legadoUrl }}</a>
-        · bridge <code>postMessage</code> → <code>ChannelBus</code> (<code>so.legado.*</code>)
+        · bridge <code>postMessage</code> → <code>ChannelBus</code> · cookies
+        <code>so_legado_*</code>
       </p>
     </div>
     <div class="legado-host__actions">
       <span class="legado-host__status" [class.legado-host__status--ok]="conectado()">
         {{ conectado() ? 'Legado conectado' : 'Esperando legado…' }}
       </span>
+      <span
+        class="legado-host__status"
+        [class.legado-host__status--ok]="cookiesOk()"
+        [class.legado-host__status--bad]="conectado() && !cookiesOk()"
+      >
+        {{ cookiesOk() ? 'Cookies OK' : 'Cookies pendientes' }}
+      </span>
       <button type="button" class="legado-host__btn" (click)="enviarPingAlLegado()">
         Ping al iframe
+      </button>
+      <button type="button" class="legado-host__btn" (click)="pedirCookiesAlLegado()">
+        Validar cookies
       </button>
     </div>
   </div>
 
   <p class="legado-host__event">{{ ultimoEvento() }}</p>
+  <p
+    class="legado-host__validation"
+    [class.legado-host__validation--ok]="cookiesOk()"
+  >
+    {{ validacionDetalle() }}
+  </p>
+  <div class="legado-host__cookies">
+    <pre>postMessage.cookies = {{ cookiesDesdeLegado() | json }}</pre>
+    <pre>document.cookie (shell) = {{ cookiesEnShell() | json }}</pre>
+  </div>
 
   <iframe
     #legadoFrame

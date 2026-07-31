@@ -1,13 +1,36 @@
 <div class="app">
   <header class="app__header">
-    <span class="app__badge">ANGULAR {{ angularVersion }} · LEGADO</span>
+    <span class="app__badge"
+      >ANGULAR {{ angularVersion }} · CLI {{ cliVersion }} · NODE {{ nodeTarget }} · LEGADO</span
+    >
     <h1>Consulta de clientes</h1>
     <p class="app__meta">
-      Aplicación <strong>independiente</strong> (proyecto Angular 12 con
-      <code>NgModule</code>, sin Native Federation). Corre en
-      <code>:4203</code> y el shell la embebe con <strong>iframe</strong>.
+      App <strong>independiente</strong> (Angular 6 + CLI 6.2, NgModule, cookies
+      <code>so_legado_*</code>). Puerto <code>:4203</code>, embebida por iframe.
     </p>
   </header>
+
+  <section class="card">
+    <h2>Cookies de sesión (PoC)</h2>
+    <label>
+      Usuario (cookie)
+      <input type="text" name="cookieUsuario" [(ngModel)]="cookieUsuario" />
+    </label>
+    <label>
+      Token (cookie)
+      <input type="text" name="cookieToken" [(ngModel)]="cookieToken" />
+    </label>
+    <label>
+      Oficina (cookie)
+      <input type="text" name="oficina" [(ngModel)]="oficina" />
+    </label>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="guardarCookies()">
+        Guardar cookies
+      </button>
+    </div>
+    <pre class="resultado">{{ cookiesJson }}</pre>
+  </section>
 
   <section class="card">
     <h2>Buscar cliente</h2>
@@ -22,7 +45,7 @@
     <div class="actions">
       <button type="button" (click)="consultar()">Consultar</button>
       <button type="button" class="secondary" (click)="pingAlShell()">
-        Notificar al shell (postMessage)
+        Notificar al shell (postMessage + cookies)
       </button>
     </div>
     <pre class="resultado">{{ resultado }}</pre>

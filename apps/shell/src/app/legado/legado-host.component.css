@@ -29,6 +29,7 @@
 
 .legado-host__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -44,6 +45,50 @@
 .legado-host__status--ok {
   background: #e5f6ea;
   color: #1f6b3a;
+}
+
+.legado-host__status--bad {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.legado-host__validation {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: #fff8e8;
+  border: 1px solid #e6d19a;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #5c4a12;
+}
+
+.legado-host__validation--ok {
+  background: #e5f6ea;
+  border-color: #9fd4b0;
+  color: #1f6b3a;
+}
+
+.legado-host__cookies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.legado-host__cookies pre {
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  background: #122738;
+  color: #d8e8dc;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  overflow: auto;
+  max-height: 7rem;
+}
+
+@media (max-width: 900px) {
+  .legado-host__cookies {
+    grid-template-columns: 1fr;
+  }
 }
 
 .legado-host__btn {

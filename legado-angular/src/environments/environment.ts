@@ -1,4 +1,7 @@
 export const environment = {
   production: false,
-  appVersion: '12.2.0-legado-poc',
+  appVersion: '6.1.10-cli-6.2.9-legado-poc',
+  angularVersion: '6.1.10',
+  cliVersion: '6.2.9',
+  nodeTarget: '12.20.0',
 };

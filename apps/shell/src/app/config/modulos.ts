@@ -10,7 +10,7 @@ export const MODULOS_DISPONIBLES: SoModulo[] = [
   { id: 'gestion', label: 'Gestión de Oficinas', ruta: '/gestion', grupoRequerido: 'GESTION' },
   {
     id: 'legado',
-    label: 'Angular 12 (iframe)',
+    label: 'Angular 6 / CLI 6.2 (iframe)',
     ruta: '/legado',
     grupoRequerido: 'ASESOR_CUENTAS',
   },
