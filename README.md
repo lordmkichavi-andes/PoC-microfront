@@ -184,6 +184,16 @@ npx nx serve shell
 | mf-gestion | http://localhost:4202 | Remoto — Gestión de Oficinas |
 | legado-angular | http://localhost:4203 | Angular 6.1.10 + CLI 6.2.9 + Node 12.20 (iframe + cookies) |
 
+### Contratos OpenAPI por microfrontend
+
+Dos YAML del inventario del banco viven en cada MF; el HTTP es transversal (`libs/data-access`).
+Detalle: [`docs/contratos-por-mf.md`](docs/contratos-por-mf.md).
+
+| MF | Contrato |
+|----|----------|
+| mf-cuentas | `WRBA_AhorrosyCtaCte_consultarCuentasCliente.yaml` |
+| mf-gestion | `PJBA_Crm_consultarCondicionesClienteV02.yaml` |
+
 ### PoC app legada (Angular 6 / CLI 6.2 + iframe + cookies)
 
 `legado-angular/` es un proyecto **aparte** del monorepo Nx.

@@ -1,0 +1,298 @@
+openapi: 3.0.0
+info:
+  title: API PJBA CRM Consultar Condiciones Cliente V02
+  description: >
+    Servicio REST que consulta el host a través de la clase Entirex para la nueva intranet del banco realizada en plataforma FORMS.
+    Evolución de la versión SOAP previa (V02).
+  version: 2.0.0
+servers:
+  - url: https://esb.bancoavvillas.net:543/PJBA_Crm_consultarCondicionesClienteV02/resources
+    description: Servidor de Producción / ESB
+paths:
+  /consultarCliente:
+    post:
+      summary: Consultar condiciones del cliente en el banco
+      operationId: consultarCatalogos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaClienteRequest'
+      responses:
+        '200':
+          description: Operación exitosa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultaClienteResponse'
+        '400':
+          description: Petición errónea o datos de entrada inválidos.
+        '500':
+          description: Error interno en el servidor o Host.
+
+components:
+  schemas:
+    ConsultaClienteRequest:
+      type: object
+      required:
+        - codRedOrigen
+        - tipoCanalDispositivo
+        - tipoCanalLocalizacion
+        - identificacionDispositivo
+        - tokenUsuario
+        - tokenGrupo
+        - fechaTransaccion
+        - horaTransaccion
+        - idFuncionario
+        - oficina
+        - tipoDocumento
+        - nroDocumento
+      properties:
+        codRedOrigen:
+          type: string
+          maxLength: 3
+          description: Codigo de Red origen de la transaccion
+          example: "AVV"
+        tipoCanalDispositivo:
+          type: string
+          maxLength: 3
+          description: Tipo del canal origen de la transaccion
+          example: "OFI"
+        tipoCanalLocalizacion:
+          type: string
+          maxLength: 1
+          description: Tipo canal localizacion de la transaccion
+          example: "V"
+        identificacionDispositivo:
+          type: string
+          maxLength: 15
+          description: IP de quien invoca el servicio
+          example: "10.10.111.110"
+        tokenUsuario:
+          type: string
+          maxLength: 2048
+          description: Token generado del usuario en formato JWT
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9..."
+        tokenGrupo:
+          type: string
+          maxLength: 2048
+          description: Token aleatorio cifrado asignado al usuario
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9..."
+        fechaTransaccion:
+          type: string
+          maxLength: 16
+          description: Fecha de la transaccion
+          example: "16-06-2026"
+        horaTransaccion:
+          type: string
+          maxLength: 16
+          description: Hora de la transaccion
+          example: "10:37:35.337Z"
+        idFuncionario:
+          type: string
+          maxLength: 13
+          description: Identificacion del funcionario
+          example: "1016034423"
+        oficina:
+          type: string
+          maxLength: 5
+          description: Codigo de la oficina de origen
+          example: "00001"
+        tipoDocumento:
+          type: string
+          maxLength: 1
+          enum: [C, E, N, T]
+          description: "C-Cedula, E-Extranjeria, N-Nit, T-Tarjeta Id"
+          example: "C"
+        nroDocumento:
+          type: string
+          maxLength: 16
+          description: Numero de identificacion del cliente
+          example: "86068761"
+        codTransaccionMonitor:
+          type: string
+          description: Código de monitoreo de la transacción
+          example: "070004"
+        codAplicacion:
+          type: string
+          description: Código de la aplicación
+          example: "AH"
+
+    ConsultaClienteResponse:
+      type: object
+      required:
+        - codRespuesta
+        - msjRespuesta
+      properties:
+        codRespuesta:
+          type: string
+          maxLength: 4
+          description: Codigo de respuesta del servicio
+          example: "0"
+        msjRespuesta:
+          type: string
+          maxLength: 50
+          description: Mensaje de respuesta del servicio
+          example: "Transaccion Exitosa"
+        esCliente:
+          type: string
+          maxLength: 2
+          enum: ["0", "1", "2", "3"]
+          description: "0-No, 1-AVVillas, 2-Ban.CO, 3-Ambos"
+          example: "1"
+        indInfoActualizada:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: "S-Si, N-No"
+          example: "S"
+        fechaUltActualizacion:
+          type: string
+          maxLength: 16
+          description: Fecha de la ultima actualizacion del cliente
+          example: "16-06-2026"
+        factorAutenticacion:
+          type: string
+          maxLength: 1
+          description: Reto de autenticación
+          example: "O"
+        indNomina:
+          type: string
+          maxLength: 1
+          description: "A-AVVillas, N-Nomina, O-Otro, Espacio-Vacio"
+          example: " "
+        indListasRestrSarlaft:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Restricción Sarlaft
+          example: "N"
+        indListasRestrCredito:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Restricción Crédito
+          example: "N"
+        indRetoma:
+          type: string
+          maxLength: 1
+          enum: [A, B, C, N]
+          description: "A-Si AVV, B-Si Ban.CO, C-Si Ambos, N-No"
+          example: "N"
+        indPreaprobados:
+          type: string
+          maxLength: 1
+          enum: [A, B, C, N]
+          description: "A-AVV, B-Ban.CO, C-Ambos, N-No"
+          example: "N"
+        indCreditosPrerradicados:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador de creditos prerradicados
+          example: "N"
+        indConglomerado:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador de conglomerado aval
+          example: "N"
+        nroCelular:
+          type: string
+          description: Numero de celular del cliente
+          example: "3108059644"
+        indCtaAFC:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador cuenta AFC
+          example: "N"
+        indPEP:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador Persona Expuesta Politicamente
+          example: "N"
+        indTarjDebito:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador tarjeta debito
+          example: "N"
+        indTipoProducto:
+          type: string
+          description: Indicador tipo producto
+          example: "N"
+        indHuella:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador huella vcs
+          example: "N"
+        indTURF:
+          type: string
+          maxLength: 1
+          enum: [S, N]
+          description: Indicador TURF
+          example: "S"
+        indCliente:
+          type: string
+          description: Indicador cliente nuevo o antiguo
+          example: "N"
+        codRespuestaPep:
+          type: string
+          description: Codigo respuesta consulta PEP
+          example: "3"
+        oficinas:
+          type: array
+          maxItems: 10
+          description: Arreglo de oficinas asignadas
+          items:
+            $ref: '#/components/schemas/OficinaCliente'
+        canalesAcceso:
+          type: array
+          maxItems: 10
+          description: Arreglo de canales habilitados
+          items:
+            $ref: '#/components/schemas/CanalAcceso'
+        lstExcepciones:
+          type: array
+          description: Lista de excepciones
+          items:
+            type: string
+
+    OficinaCliente:
+      type: object
+      properties:
+        tipoOficina:
+          type: string
+          maxLength: 1
+          enum: [P, A]
+          description: "P-Principal, A-Alterna"
+          example: "P"
+        codOficina:
+          type: string
+          maxLength: 5
+          description: Codigo de la oficina
+          example: "424"
+
+    CanalAcceso:
+      type: object
+      properties:
+        tipoCanal:
+          type: string
+          maxLength: 2
+          description: Codigo del canal
+          example: "02"
+        nombreCanal:
+          type: string
+          maxLength: 20
+          description: Nombre completo del canal
+          example: "INTERNET            "
+        estadoCanal:
+          type: string
+          maxLength: 1
+          enum: [U, A, I]
+          description: "U-En Uso, A-Activo, I-Inactivo"
+          example: "A"

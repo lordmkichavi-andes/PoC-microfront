@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
 import { delay, Observable, of } from 'rxjs';
 import { SoApiResponse } from '@soluciones-oficina/data-access';
+import {
+  ConsultaClienteRequest,
+  ConsultaClienteResponse,
+} from '../services/condiciones-cliente.models';
 
 export interface HistorialCdt {
   oficina: string;
@@ -31,10 +35,29 @@ const HISTORIAL_MOCK: HistorialCdt[] = Array.from({ length: 8 }, (_, i) => ({
 /**
  * Mock offline de dominio de gestión (PoC).
  * Pertenece a mf-gestion, no a libs compartidas.
+ * consultarCondicionesCliente sigue PJBA_Crm_consultarCondicionesClienteV02.yaml.
  */
 @Injectable({ providedIn: 'root' })
 export class GestionMockService {
   consultarHistorial(): Observable<SoApiResponse<HistorialCdt[]>> {
     return of({ codigo: '0', mensaje: 'Consulta exitosa', data: HISTORIAL_MOCK }).pipe(delay(400));
+  }
+
+  consultarCondicionesCliente(
+    request: ConsultaClienteRequest
+  ): Observable<ConsultaClienteResponse> {
+    return of({
+      codRespuesta: '0',
+      msjRespuesta: 'Transaccion Exitosa',
+      esCliente: '1',
+      indInfoActualizada: 'S',
+      fechaUltActualizacion: '16-06-2026',
+      factorAutenticacion: 'O',
+      indListasRestrSarlaft: 'N',
+      indListasRestrCredito: 'N',
+      indPEP: 'N',
+      nroCelular: '3108059644',
+      oficinaConsulta: request.oficina,
+    }).pipe(delay(350));
   }
 }

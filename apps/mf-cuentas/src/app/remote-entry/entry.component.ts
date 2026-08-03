@@ -1,15 +1,27 @@
 import { Component, signal, ChangeDetectionStrategy, inject } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SoButtonComponent, SoStepperComponent } from '@soluciones-oficina/ui';
 import { ChannelBus } from '@soluciones-oficina/core';
 import { CuentasMockService, SolicitudCuenta } from '../mocks/cuentas-mock.service';
+import { ConsultarCuentasService } from '../services/consultar-cuentas.service';
+import {
+  CONSULTAR_CUENTAS_CONTRACT,
+  ConsultarCuentasResponse,
+} from '../services/consultar-cuentas.models';
 
 const PASOS = ['Datos cliente', 'Producto', 'Documentos', 'Confirmación'];
+
+const TIPO_DOC_BANCO: Record<string, 'C' | 'E' | 'N'> = {
+  CC: 'C',
+  CE: 'E',
+  NIT: 'N',
+};
 
 /** Flujo demo de apertura de cuenta (Personas/Productos de Ahorro). */
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, SoButtonComponent, SoStepperComponent],
+  imports: [ReactiveFormsModule, SoButtonComponent, SoStepperComponent, JsonPipe],
   selector: 'so-mf-cuentas-entry',
   templateUrl: './entry.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,14 +30,18 @@ const PASOS = ['Datos cliente', 'Producto', 'Documentos', 'Confirmación'];
 export class RemoteEntryComponent {
   private readonly fb = inject(FormBuilder);
   private readonly cuentasMock = inject(CuentasMockService);
+  private readonly consultarCuentas = inject(ConsultarCuentasService);
 
   readonly pasos = PASOS;
   readonly activeStep = signal(0);
   readonly radicado = signal<string | null>(null);
+  readonly contratoPath = CONSULTAR_CUENTAS_CONTRACT;
+  readonly consultaContrato = signal<ConsultarCuentasResponse | null>(null);
+  readonly consultaError = signal<string | null>(null);
 
   readonly form = this.fb.group({
     tipoDocumento: ['CC', Validators.required],
-    numeroDocumento: ['', [Validators.required, Validators.minLength(6)]],
+    numeroDocumento: ['13872001', [Validators.required, Validators.minLength(6)]],
     producto: ['Ahorros', Validators.required],
     monto: [0, [Validators.required, Validators.min(1)]],
   });
@@ -61,5 +77,43 @@ export class RemoteEntryComponent {
     this.cuentasMock.simularError().subscribe((res) => {
       ChannelBus.publish('so.cuentas.error', { codigo: res.codigo, mensaje: res.mensaje });
     });
+  }
+
+  /** PoC: invoca el contrato WRBA_AhorrosyCtaCte_consultarCuentasCliente (mock). */
+  consultarContratoCuentas(): void {
+    const raw = this.form.getRawValue();
+    const tipo = TIPO_DOC_BANCO[raw.tipoDocumento ?? 'CC'] ?? 'C';
+    const ahora = new Date();
+    const fecha = ahora.toISOString().slice(0, 10).replace(/-/g, '');
+    const hora = `${ahora.getHours()}${ahora.getMinutes()}`.padStart(4, '0');
+
+    this.consultaError.set(null);
+    this.consultarCuentas
+      .consultar({
+        codRedOrigen: 'AVV',
+        tipoCanalDispositivo: 'OFI',
+        tipoCanalLocalizacion: 'V',
+        identificacionDispositivo: '127.0.0.1',
+        fechaTransaccion: fecha,
+        horaTransaccion: hora,
+        tipoDocumento: tipo,
+        nroDocumento: raw.numeroDocumento || '13872001',
+        nroDocumentoFuncionario: '1003265100',
+        codOficina: '008',
+        tokenUsuario: 'poc-token',
+        tokenGrupo: 'poc-grupo',
+      })
+      .subscribe((res) => {
+        if (res.codigo === '0') {
+          this.consultaContrato.set(res.data);
+          ChannelBus.publish('so.cuentas.cuentasConsultadas', {
+            contrato: CONSULTAR_CUENTAS_CONTRACT,
+            cuentas: res.data.cuentasCliente?.length ?? 0,
+          });
+        } else {
+          this.consultaError.set(`${res.codigo}: ${res.mensaje}`);
+          ChannelBus.publish('so.cuentas.error', { codigo: res.codigo, mensaje: res.mensaje });
+        }
+      });
   }
 }

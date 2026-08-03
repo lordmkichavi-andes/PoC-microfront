@@ -1,5 +1,30 @@
-<div class="bg-white rounded-lg shadow-card p-6">
-  <h1 class="text-xl font-bold text-primary mb-6">Gestión de Oficinas — Historial CDT</h1>
+<div class="bg-white rounded-lg shadow-card p-6 space-y-8">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-xl font-bold text-primary">Gestión de Oficinas — Historial CDT</h1>
+    <so-button
+      label="Consultar condiciones (contrato CRM)"
+      variant="secondary"
+      (clicked)="consultarContratoCondiciones()"
+    ></so-button>
+  </div>
+
+  <section class="rounded-md border border-secondary/20 bg-gray-light/40 p-4">
+    <h2 class="text-sm font-bold text-primary mb-1">Contrato OpenAPI (dominio gestión / CRM)</h2>
+    <p class="text-xs text-text/60 mb-3">
+      <code>{{ contratoPath }}</code> · HTTP vía
+      <code>@soluciones-oficina/data-access</code> · PoC mock offline
+    </p>
+    @if (consultaError(); as err) {
+      <p class="text-sm text-danger font-semibold">{{ err }}</p>
+    }
+    @if (consultaContrato(); as data) {
+      <pre class="text-xs bg-primary text-white/90 p-3 rounded overflow-auto max-h-56">{{ data | json }}</pre>
+    } @else {
+      <p class="text-sm text-text/50 italic">
+        Sin consulta aún. Usa el botón «Consultar condiciones (contrato CRM)».
+      </p>
+    }
+  </section>
 
   <div class="overflow-x-auto">
     <table class="w-full text-sm border-collapse">

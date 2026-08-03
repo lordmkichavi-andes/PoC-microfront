@@ -74,7 +74,7 @@
     }
   </form>
 
-  <div class="flex gap-3 mt-8 pt-6 border-t border-gray-light">
+  <div class="flex flex-wrap gap-3 mt-8 pt-6 border-t border-gray-light">
     <so-button label="Anterior" variant="secondary" [disabled]="activeStep() === 0" (clicked)="anterior()"></so-button>
     @if (activeStep() < pasos.length - 1) {
       <so-button label="Siguiente" variant="primary" (clicked)="siguiente()"></so-button>
@@ -82,5 +82,26 @@
       <so-button label="Confirmar solicitud" variant="primary" (clicked)="confirmar()"></so-button>
     }
     <so-button label="Simular error" variant="danger" (clicked)="simularError()"></so-button>
+    <so-button
+      label="Consultar cuentas (contrato)"
+      variant="secondary"
+      (clicked)="consultarContratoCuentas()"
+    ></so-button>
   </div>
+
+  <section class="mt-6 rounded-md border border-secondary/20 bg-gray-light/40 p-4">
+    <h2 class="text-sm font-bold text-primary mb-1">Contrato OpenAPI (dominio cuentas)</h2>
+    <p class="text-xs text-text/60 mb-3">
+      <code>{{ contratoPath }}</code> · HTTP vía
+      <code>@soluciones-oficina/data-access</code> · PoC mock offline
+    </p>
+    @if (consultaError(); as err) {
+      <p class="text-sm text-danger font-semibold">{{ err }}</p>
+    }
+    @if (consultaContrato(); as data) {
+      <pre class="text-xs bg-primary text-white/90 p-3 rounded overflow-auto max-h-56">{{ data | json }}</pre>
+    } @else {
+      <p class="text-sm text-text/50 italic">Sin consulta aún. Usa el botón «Consultar cuentas (contrato)».</p>
+    }
+  </section>
 </div>

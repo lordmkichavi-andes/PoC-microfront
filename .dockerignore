@@ -1,8 +1,14 @@
 node_modules
+**/node_modules
 dist
+**/dist
 .git
 .angular
 .nx
 .vscode
 tmp
 *.log
+legado-angular
+coverage
+.DS_Store
+package-lock.json.bak

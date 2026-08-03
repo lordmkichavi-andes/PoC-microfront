@@ -1,4 +1,4 @@
 {
-  "mf-cuentas": "http://localhost:4201/remoteEntry.json",
-  "mf-gestion": "http://localhost:4202/remoteEntry.json"
+  "mf-cuentas": "http://localhost:4201/remoteEntry.json?v=20260803a",
+  "mf-gestion": "http://localhost:4202/remoteEntry.json?v=20260803a"
 }

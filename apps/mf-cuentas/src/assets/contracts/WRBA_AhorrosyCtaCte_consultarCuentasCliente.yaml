@@ -1,0 +1,280 @@
+swagger: "2.0"
+info:
+  title: WRBA_AhorrosyCtaCte_consultarCuentasCliente
+  description: >
+    Servicio de mensajería REST (método POST) desplegado en WebLogic, usado en la
+    apertura de FIC (Fondos de Inversión Colectiva). Consulta las cuentas existentes
+    del cliente.
+
+
+    Observaciones: Proyecto Fiducia.
+  version: 1.0.0
+  contact:
+    name: Direccion de Captacion
+  x-proyecto: PJBA_AhorrosyCtaCte_consultarCuentasCliente
+  x-responsable: Direccion de Captacion
+  x-tipo-servicio: Open
+  x-aplicacion-estandar: AhorrosyCtaCorriente
+  x-operacion: consulta cuentas cliente
+  x-modo: Sincrono
+  x-plataforma-despliegue: WebLogic
+  x-tiempo-respuesta-esperado: 4 segundos
+  x-formato-origen: Rest
+  x-formato-destino: Rest
+  x-plataforma-destino: Java
+  x-contenedor-destino: WebLogic
+  x-codificacion-destino: UTF-8
+  x-estilo-destino: Document-Literal
+  x-protocolo-destino: Https
+  x-programa-destino: RDK80302
+  x-canal-electronico: CanalOficinas
+  x-cliente: 10.10.9.200
+  x-op-validacion: REQPR00351590
+  x-ambiente-despliegue: Desarrollo
+
+host: "10.10.10.103:7003"
+basePath: /PJBA_AhorrosyCtaCte_consultarCuentasCliente/WRBA_AhorrosyCtaCte_consultarCuentasCliente/resources
+schemes:
+  - http
+
+consumes:
+  - application/json
+produces:
+  - application/json
+
+paths:
+  /consultar:
+    post:
+      summary: Consultar las cuentas existentes de un cliente
+      description: >
+        Consulta las cuentas existentes del cliente, usado en la apertura de FIC
+        (Fondos de Inversión Colectiva). Operación síncrona; tiempo de respuesta
+        esperado de 4 segundos.
+      operationId: consultarCuentasCliente
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: body
+          in: body
+          required: true
+          description: Trama de entrada con los datos del cliente y el contexto de la transacción.
+          schema:
+            $ref: "#/definitions/ConsultarCuentasRequest"
+      responses:
+        "200":
+          description: Transacción procesada. Revisar codRespuesta para el resultado lógico de la operación.
+          schema:
+            $ref: "#/definitions/ConsultarCuentasResponse"
+        "400":
+          description: Solicitud inválida. Falta un campo obligatorio o el formato es incorrecto.
+        "401":
+          description: No autorizado. El token de usuario o de grupo es inválido o expiró.
+        "500":
+          description: Error interno del servicio o del core.
+
+definitions:
+
+  ConsultarCuentasRequest:
+    type: object
+    description: Trama de entrada del servicio de consulta de cuentas del cliente.
+    required:
+      - codRedOrigen
+      - tipoCanalDispositivo
+      - tipoCanalLocalizacion
+      - fechaTransaccion
+      - horaTransaccion
+      - tipoDocumento
+      - nroDocumento
+      - nroDocumentoFuncionario
+      - codOficina
+    properties:
+      codRedOrigen:
+        type: string
+        maxLength: 3
+        description: "Código de red origen de la transacción."
+        example: "AVV"
+      tipoCanalDispositivo:
+        type: string
+        maxLength: 3
+        description: "Tipo del canal origen de la transacción."
+        example: "OFI"
+      tipoCanalLocalizacion:
+        type: string
+        maxLength: 1
+        description: "Tipo de canal de localización de la transacción."
+        example: "V"
+      identificacionDispositivo:
+        type: string
+        maxLength: 15
+        description: "Identificación del dispositivo; es la IP de quien invoca el servicio."
+        example: "10.10.111.108"
+      fechaTransaccion:
+        type: string
+        maxLength: 8
+        description: "Fecha de la transacción."
+        example: "20210421"
+      horaTransaccion:
+        type: string
+        maxLength: 8
+        description: "Hora de la transacción."
+        example: "1458"
+      nroSecuencia:
+        type: string
+        maxLength: 8
+        description: "Número de secuencia generado por el sistema que invoca el servicio."
+        example: ""
+      fechaCompensacion:
+        type: string
+        maxLength: 8
+        description: "Fecha de compensación."
+        example: "20210421"
+      tipoDocumento:
+        type: string
+        maxLength: 1
+        enum: ["C", "E", "N", "T", "P", "R"]
+        description: "Tipo de identificación."
+        example: "C"
+      nroDocumento:
+        type: string
+        maxLength: 16
+        description: "Número de identificación."
+        example: "13872001"
+      clave:
+        type: string
+        maxLength: 16
+        description: "Clave del usuario."
+        example: ""
+      claveAlterna:
+        type: string
+        maxLength: 16
+        description: "Clave alterna del usuario."
+        example: ""
+      codTransaccionMonitor:
+        type: string
+        maxLength: 6
+        description: "Código de la transacción del monitor."
+        example: ""
+      codServicioMonitor:
+        type: string
+        maxLength: 6
+        description: "Código del servicio que se está invocando."
+        example: ""
+      modoEntrada:
+        type: string
+        maxLength: 1
+        description: "Modo de entrada de la transacción."
+        example: ""
+      modoTransaccion:
+        type: string
+        maxLength: 1
+        description: "Modo de la transacción."
+        example: ""
+      tokenUsuario:
+        type: string
+        maxLength: 2048
+        description: "Token de autorización del usuario."
+        example: ""
+      tokenGrupo:
+        type: string
+        maxLength: 2048
+        description: "Token de autorización del grupo."
+        example: ""
+      nroDocumentoFuncionario:
+        type: string
+        maxLength: 23
+        description: "Número de documento del funcionario."
+        example: "1003265100"
+      codOficina:
+        type: string
+        maxLength: 10
+        description: "Oficina del funcionario."
+        example: "008"
+
+  ConsultarCuentasResponse:
+    type: object
+    description: Trama de salida del servicio de consulta de cuentas del cliente.
+    properties:
+      codRedOrigen:
+        type: string
+        maxLength: 3
+        description: "Red adquiriente de la transacción."
+        example: "AVV"
+      codRespuesta:
+        type: string
+        description: "Código de respuesta de la transacción."
+        example: "0"
+      mensajeRespuesta:
+        type: string
+        maxLength: 50
+        description: "Mensaje de respuesta de la transacción."
+        example: "Transaccion Exitosa"
+      costoTransaccion:
+        type: string
+        description: "Costo de la transacción."
+        example: "0"
+      identificacionDispositivo:
+        type: string
+        maxLength: 15
+        description: "Identificación del dispositivo; es la IP de quien invoca el servicio."
+        example: "10.10.111.108"
+      fechaTransaccion:
+        type: string
+        description: "Fecha de la transacción."
+        example: "20210421"
+      horaTransaccion:
+        type: string
+        description: "Hora de la transacción."
+        example: "1458"
+      fechaCompensacion:
+        type: string
+        description: "Fecha de compensación."
+        example: "20210421"
+      nroSecuencia:
+        type: string
+        description: "Número de secuencia generado por AVVillas."
+        example: "0"
+      nroAutorizacion:
+        type: string
+        description: "Número de autorización de la transacción."
+        example: "5200000000"
+      codtransaccionMonitor:
+        type: string
+        description: "Código de transacción del monitor."
+        example: "0"
+      codServicioMonitor:
+        type: string
+        description: "Código del servicio del monitor."
+        example: "0"
+      cuentasCliente:
+        type: array
+        description: "Listado de cuentas existentes del cliente."
+        items:
+          $ref: "#/definitions/CuentaCliente"
+
+  CuentaCliente:
+    type: object
+    description: Información de una cuenta del cliente.
+    properties:
+      tipoProducto:
+        type: string
+        maxLength: 2
+        enum: ["1", "6"]
+        description: "Tipo de cuenta."
+        example: "1"
+      subTipoProducto:
+        type: string
+        maxLength: 2
+        description: "Subtipo del producto."
+        example: "0"
+      nroProductoOrigen:
+        type: string
+        maxLength: 16
+        description: "Número de producto."
+        example: ""
+      nombreProductoOrigen:
+        type: string
+        maxLength: 20
+        description: "Nombre del producto."
+        example: ""
